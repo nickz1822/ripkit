@@ -280,7 +280,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
       <div class="sc-card" onclick="heroSelect('eridepro',this)">
         <div class="sc-left">
           <div class="sc-name" style="color:#00c853">E Ride Pro</div>
-          <div class="sc-models">SS 2.0 / SS 3.0</div>
+          <div class="sc-models">SS 2.0 / SS 3.0 / SR</div>
         </div>
         <div class="sc-right"><span class="sc-tag">High Power</span><span class="sc-arrow">→</span></div>
       </div>
@@ -369,8 +369,8 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
     <div class="bike-card" data-bike="eridepro" onclick="selectBike('eridepro',this)">
       <div class="bc-num">03</div>
       <div class="bc-name" style="color:#00c853">E Ride Pro</div>
-      <div class="bc-models">SS 2.0 / SS 3.0</div>
-      <div class="bc-desc">The big-battery off-road pick. High-voltage power, long range, and a fast-growing aftermarket for serious trail and track riders.</div>
+      <div class="bc-models">SS 2.0 / SS 3.0 / SR</div>
+      <div class="bc-desc">72V big-battery off-roaders. From the 12 kW SS 2.0 and the 6 kW rated / 15.6 kW peak SS 3.0 up to the 25 kW peak SR with its 72V 50Ah pack.</div>
       <div class="bc-tag">High Power</div>
       <span class="bc-count" id="cnt-eridepro"></span>
     </div>
@@ -404,7 +404,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
   <div class="budget-bar">
     <span class="budget-label">Max Budget</span>
     <span class="budget-val" id="budgetVal">$500</span>
-    <input type="range" class="budget-slider" id="budgetSlider" min="20" max="2000" value="2000" oninput="onBudget(this.value)">
+    <input type="range" class="budget-slider" id="budgetSlider" min="20" max="2500" value="2500" oninput="onBudget(this.value)">
     <button class="budget-reset" onclick="resetBudget()">Reset</button>
   </div>
   <div class="two-panel">
@@ -480,7 +480,7 @@ const BIKES = {
   eridepro: {
     label: 'E Ride Pro',
     color: '#00c853',
-    models: ['SS 2.0', 'SS 3.0'],
+    models: ['SS 2.0', 'SS 3.0', 'SR'],
   },
   super73: {
     label: 'Super 73',
@@ -583,22 +583,27 @@ const PARTS = {
   ],
 
   // ─── E RIDE PRO ───────────────────────────────────────────────────────────
+  // Fitment per retailer listings (RevRides, Charged Cycle Works). Always verify before buying.
   eridepro: [
-    // SS 3.0
-    { id:'ep1',  model:'SS 3.0', cat:'Power / Drivetrain', name:'428 Chain & 58T Sprocket Kit', brand:'Generic', level:'beginner', desc:'Replacement 428 chain and 58T rear sprocket for SS 3.0 maintenance or gearing changes.', price:75, badge:'', link:'#' },
-    { id:'ep2',  model:'SS 3.0', cat:'Power / Drivetrain', name:'72V 50Ah Replacement Battery', brand:'3rd Party', level:'advanced', desc:'Swappable 72V pack for the SS 3.0. Double your ride time with a spare.', price:1400, badge:'hot', link:'#' },
-    { id:'ep3',  model:'SS 3.0', cat:'Wheels', name:'19" / 18" Off-Road Tire Set', brand:'Generic', level:'beginner', desc:'Knobby front and rear tire set sized for the SS 3.0 19" front / 18" rear wheels.', price:160, badge:'', link:'#' },
-    { id:'ep4',  model:'SS 3.0', cat:'Brakes', name:'220mm Rotor & Pad Kit', brand:'Galfer', level:'beginner', desc:'Front and rear 220mm rotors with fresh pads. Restores or improves stopping power.', price:120, badge:'', link:'#' },
-    { id:'ep5',  model:'SS 3.0', cat:'Suspension', name:'Rear Shock Upgrade (SS 3.0)', brand:'DNM', level:'beginner', desc:'Adjustable rear shock for the SS 3.0. Better damping than stock for hard trail riding.', price:180, badge:'', link:'#' },
-    { id:'ep6',  model:'SS 3.0', cat:'Controls', name:'Handlebar Upgrade (SS 3.0)', brand:'Renthal', level:'beginner', desc:'Renthal bars for the SS 3.0. Standard motorcycle sizing, multiple bend options.', price:80, badge:'', link:'#' },
-    { id:'ep7',  model:'SS 3.0', cat:'Extras', name:'SS 3.0 Skid Plate', brand:'Generic', level:'beginner', desc:'Aluminum bash plate for underbelly and battery protection on rough trails.', price:65, badge:'new', link:'#' },
-    // SS 2.0
-    { id:'ep8',  model:'SS 2.0', cat:'Power / Drivetrain', name:'Chain & Sprocket Kit (SS 2.0)', brand:'Generic', level:'beginner', desc:'Replacement chain and rear sprocket kit for the SS 2.0. Easy maintenance swap.', price:70, badge:'', link:'#' },
-    { id:'ep9',  model:'SS 2.0', cat:'Power / Drivetrain', name:'Replacement Battery (SS 2.0)', brand:'3rd Party', level:'advanced', desc:'Replacement or spare battery pack for the SS 2.0. Confirm voltage and connector match.', price:1100, badge:'', link:'#' },
-    { id:'ep10', model:'SS 2.0', cat:'Brakes', name:'Rotor & Pad Kit (SS 2.0)', brand:'Galfer', level:'beginner', desc:'Rotor and pad upgrade for the SS 2.0. Improved stopping power.', price:110, badge:'', link:'#' },
-    { id:'ep11', model:'SS 2.0', cat:'Suspension', name:'Rear Shock Upgrade (SS 2.0)', brand:'DNM', level:'beginner', desc:'Adjustable rear shock for the SS 2.0. Noticeably better than OEM.', price:170, badge:'', link:'#' },
-    { id:'ep12', model:'SS 2.0', cat:'Controls', name:'Handlebar Upgrade (SS 2.0)', brand:'Renthal', level:'beginner', desc:'Renthal bars for the SS 2.0. Motorcycle standard sizing.', price:80, badge:'', link:'#' },
-    { id:'ep13', model:'SS 2.0', cat:'Extras', name:'SS 2.0 Skid Plate', brand:'Generic', level:'beginner', desc:'Aluminum skid plate for underbelly protection on trail rides.', price:60, badge:'', link:'#' },
+    { id:'ep1', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'420 Chain Drive Conversion Set', brand:'RK', level:'advanced', desc:'Swaps the stock belt primary for a 420 chain drive. RK 420 chain (42 links) with 12T front and 30T rear sprockets. Listed for SS 2.0, SS 3.0 and SR.', price:99, badge:'', link:'https://revrides.com/products/e-ride-pro-420-chain-drive-conversion-set-for-e-ride-pro-ss-2-0-ss-3-0-and-sr' },
+    { id:'ep2', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'OEM Drive Belt', brand:'E Ride Pro', level:'advanced', desc:'Replacement primary drive belt. Listed as fitting all E Ride Pro models.', price:65, badge:'', link:'https://revrides.com/products/e-ride-pro-ss-drive-belt' },
+    { id:'ep3', model:['SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'Heavy Hitter 428 Billet Super Sprocket', brand:'GritShift', level:'beginner', desc:'One-piece 7075 T6 billet aluminum rear sprocket in 48–60T. Lighter than OEM and lets you re-gear for torque or top speed.', price:55, badge:'hot', link:'https://revrides.com/products/heavy-hitter-428-lightweight-billet-aluminum-super-sprocket-for-e-ride-pro-sr-ss-3-0' },
+    { id:'ep4', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'EBMX X-9000 V3 Controller', brand:'EBMX', level:'advanced', desc:'Programmable aftermarket controller for E Ride Pro. Unlocks tuning for power, regen and throttle. Check connector fitment for your model first.', price:1164, badge:'', link:'https://revrides.com/products/ebmx-x-9000-v3-controller' },
+    { id:'ep5', model:'SS 3.0', cat:'Power / Drivetrain', name:'72V 50Ah OEM Replacement Battery (Type A)', brand:'E Ride Pro', level:'advanced', desc:'OEM-spec 72V 50Ah (3,600 Wh) swappable pack for the SS 3.0. Spare or replacement.', price:2099, badge:'', link:'https://revrides.com/products/e-ride-pro-ss-3-0-72v-50ah-battery' },
+    { id:'ep6', model:'SR', cat:'Power / Drivetrain', name:'72V 50Ah OEM Replacement Battery (Dual Connector)', brand:'E Ride Pro', level:'advanced', desc:'OEM 72V 50Ah pack with dual connector for the SR. Spare or replacement.', price:2499, badge:'', link:'https://revrides.com/products/e-ride-pro-sr-72v-50ah-battery' },
+    { id:'ep7', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Wheels', name:'Shinko 244 Dual-Sport Tire', brand:'Shinko', level:'beginner', desc:'Popular 19" front tire option for E Ride Pro, Sur-Ron and Talaria. Price shown is the lowest size.', price:57, badge:'', link:'https://revrides.com/products/shinko-244-for-surron-e-ride-pro-talaria-and-more' },
+    { id:'ep8', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Wheels', name:'Heavy Duty 2.75/3.00-19 Inner Tube', brand:'Rippin Moto', level:'beginner', desc:'Heavy-duty tube sized for the 19" front wheel. Cheap insurance against pinch flats.', price:15, badge:'', link:'https://revrides.com/products/rippin-moto-2-75-3-00-19-70-100-19-heavy-duty-motorcycle-e-moto-inner-tube-for-surron-talaria' },
+    { id:'ep9', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Wheels', name:'Front Wheel Spacers (Set of 2)', brand:'Generic', level:'beginner', desc:'Front axle spacer set listed for E Ride Pro, Sur-Ron and Talaria.', price:17, badge:'', link:'https://revrides.com/products/front-wheel-spacers-for-surron-talaria-segway-e-ride-pro-set-of-2' },
+    { id:'ep10', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Brakes', name:'TRP DH-R EVO Brakes', brand:'TRP', level:'advanced', desc:'Four-piston brake upgrade listed for E Ride Pro, Sur-Ron and Talaria. Big step up in stopping power. Price is the lowest option.', price:270, badge:'top', link:'https://revrides.com/products/trp-dh-r-evo-surron-talaria-more' },
+    { id:'ep11', model:['SS 2.0', 'SS 3.0'], cat:'Brakes', name:'TRP Performance Resin Brake Pads', brand:'TRP', level:'beginner', desc:'Resin pad upgrade listed for E Ride Pro SS, with better bite and modulation than stock.', price:27, badge:'', link:'https://revrides.com/products/trp-brake-performance-resin-pads-e-ride-pro-ss-surron-lbx-talaria-vsett-apex' },
+    { id:'ep12', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Suspension', name:'OEM-Style Rear Shock (FastAce)', brand:'FastAce', level:'beginner', desc:'Replacement or firmer-feel rear shock. SR unit uses the same 75 mm stroke mounting and also fits the SS 2.0 and SS 3.0.', price:199, badge:'', link:'https://revrides.com/products/e-ride-pro-ss-rear-shock' },
+    { id:'ep13', model:['SS 3.0', 'SR'], cat:'Suspension', name:'Sirris R38 Rear Shock', brand:'Sirris', level:'advanced', desc:'Race-level shock with two-stage compression and tool-free rebound. Requires a Prickly linkage (sold separately) and raises ride height 25 mm.', price:899, badge:'hot', link:'https://chargedcycleworks.com/products/sirris-r38-rear-shock-eride-pro-sr-ss-3' },
+    { id:'ep14', model:['SS 3.0', 'SR'], cat:'Suspension', name:'OEM 3.0/SR Shock Linkage (Liftable)', brand:'E Ride Pro', level:'advanced', desc:'Replacement liftable shock linkage for the SS 3.0 and SR.', price:123, badge:'', link:'https://chargedcycleworks.com/products/3-0-sr-shock-linkageliftable' },
+    { id:'ep15', model:['SS 3.0', 'SR'], cat:'Suspension', name:'RFloXa Hawk35 Max Front Fork', brand:'RFloXa', level:'advanced', desc:'Inverted fork matched to SS 3.0 / SR geometry. 203 or 228 mm travel, fully adjustable, 37 mm tubes, 220 mm disc size.', price:999, badge:'top', link:'https://chargedcycleworks.com/products/rfloxa-hawk35-max' },
+    { id:'ep16', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Controls', name:'Warp 9 E-Moto Tapped Handlebar', brand:'Warp 9', level:'beginner', desc:'Tapped bar listed for E Ride Pro, Sur-Ron and Talaria. Price is the lowest option.', price:97, badge:'', link:'https://revrides.com/products/e-moto-handlebars-by-warp-9-surron-e-ride-pro-talaria-and-more' },
+    { id:'ep17', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Controls', name:'Warp 9 Folding Brake Levers', brand:'Warp 9', level:'beginner', desc:'Folding levers that survive crashes and tip-overs. Listed for E Ride Pro, Talaria and Altis.', price:46, badge:'', link:'https://revrides.com/products/emoto-folding-brake-levers-by-warp-9-racing-for-talaria-altis-and-e-ride-pro' },
+    { id:'ep18', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Controls', name:'Warp 9 Adjustable Footpeg Mount', brand:'Warp 9', level:'advanced', desc:'Adjustable footpeg mount for E Ride Pro and Sur-Ron. Dial in rider position.', price:155, badge:'', link:'https://revrides.com/products/adjustable-footpeg-mount-by-warp-9-for-surron-eride-pro' },
+    { id:'ep19', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Extras', name:'Heavy Hitter Skid Plate', brand:'GritShift', level:'beginner', desc:'7075 T6 billet aluminum rails with a 10 mm bash plate. Listing names S, SS, SR; confirm fitment for your exact model.', price:230, badge:'', link:'https://revrides.com/products/new-heavy-hitter-skid-plate-eride-pro' },
   ],
 
   // ─── SUPER 73 ─────────────────────────────────────────────────────────────
@@ -661,8 +666,10 @@ const PARTS = {
 // ─── STATE ────────────────────────────────────────────────────────────────────
 let activeBike = 'surron';
 let activeModel = 'all';
+// A part's `model` can be a single string or an array of models it fits.
+const fitsModel = (p, m) => Array.isArray(p.model) ? p.model.includes(m) : p.model === m;
 let activeCat = 'All';
-let budgetMax = 2000;
+let budgetMax = 2500;
 let buildList = []; // { id, name, cat, price, bike }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
@@ -682,7 +689,7 @@ function selectBike(bikeKey, cardEl) {
   activeBike = bikeKey;
   activeModel = 'all';
   activeCat = 'All';
-  budgetMax = 2000;
+  budgetMax = 2500;
   document.getElementById('budgetSlider').value = 2000;
 
   // Update bike card active states
@@ -721,7 +728,7 @@ function heroSelect(bikeKey, scCard) {
   activeBike = bikeKey;
   activeModel = 'all';
   activeCat = 'All';
-  budgetMax = 2000;
+  budgetMax = 2500;
   document.getElementById('budgetSlider').value = 2000;
 
   const bike = BIKES[bikeKey];
@@ -744,7 +751,7 @@ function renderModelTabs() {
 
   let html = `<button class="model-tab ${activeModel==='all'?'active':''}" onclick="setModel('all')">All Models (${allParts.length})</button>`;
   models.forEach(m => {
-    const count = allParts.filter(p => p.model === m).length;
+    const count = allParts.filter(p => fitsModel(p, m)).length;
     html += `<button class="model-tab ${activeModel===m?'active':''}" onclick="setModel('${m.replace(/'/g,"\\'")}')"> ${m} (${count})</button>`;
   });
   container.innerHTML = html;
@@ -792,7 +799,7 @@ function setCat(cat) {
 // ─── PARTS GRID ───────────────────────────────────────────────────────────────
 function filteredByModelAndBudget() {
   let parts = PARTS[activeBike] || [];
-  if (activeModel !== 'all') parts = parts.filter(p => p.model === activeModel);
+  if (activeModel !== 'all') parts = parts.filter(p => fitsModel(p, activeModel));
   return parts.filter(p => p.price <= budgetMax);
 }
 
@@ -844,7 +851,7 @@ function onBudget(val) {
   renderParts();
 }
 function resetBudget() {
-  budgetMax = 2000;
+  budgetMax = 2500;
   document.getElementById('budgetSlider').value = 2000;
   document.getElementById('budgetVal').textContent = '$2000';
   renderSidebar();
