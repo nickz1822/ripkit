@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RipKit — Electric Dirt Bike Parts</title>
-<meta name="description" content="Browse 200+ aftermarket parts for Sur-Ron, Talaria, Segway, Super 73, and 79 Moto. Build your kit, save your list, share your wishlist. Free always.">
+<meta name="description" content="Browse 200+ aftermarket parts for Sur-Ron, Talaria, E Ride Pro, Super 73, and 79 Moto. Build your kit, save your list, share your wishlist. Free always.">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -277,12 +277,12 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
         </div>
         <div class="sc-right"><span class="sc-tag">Sur-Ron Killer</span><span class="sc-arrow">→</span></div>
       </div>
-      <div class="sc-card" onclick="heroSelect('segway',this)">
+      <div class="sc-card" onclick="heroSelect('eridepro',this)">
         <div class="sc-left">
-          <div class="sc-name" style="color:#00c853">Segway</div>
-          <div class="sc-models">X160 / X260</div>
+          <div class="sc-name" style="color:#00c853">E Ride Pro</div>
+          <div class="sc-models">SS 2.0 / SS 3.0</div>
         </div>
-        <div class="sc-right"><span class="sc-tag">Dual Sport</span><span class="sc-arrow">→</span></div>
+        <div class="sc-right"><span class="sc-tag">High Power</span><span class="sc-arrow">→</span></div>
       </div>
       <div class="sc-card" onclick="heroSelect('super73',this)">
         <div class="sc-left">
@@ -366,13 +366,13 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
       <div class="bc-tag">Sur-Ron Killer</div>
       <span class="bc-count" id="cnt-talaria"></span>
     </div>
-    <div class="bike-card" data-bike="segway" onclick="selectBike('segway',this)">
+    <div class="bike-card" data-bike="eridepro" onclick="selectBike('eridepro',this)">
       <div class="bc-num">03</div>
-      <div class="bc-name" style="color:#00c853">Segway</div>
-      <div class="bc-models">X160 / X260</div>
-      <div class="bc-desc">The dual-sport pick. Road legal in many states, solid trail capability. Great for riders who want to go both ways.</div>
-      <div class="bc-tag">Dual Sport</div>
-      <span class="bc-count" id="cnt-segway"></span>
+      <div class="bc-name" style="color:#00c853">E Ride Pro</div>
+      <div class="bc-models">SS 2.0 / SS 3.0</div>
+      <div class="bc-desc">The big-battery off-road pick. High-voltage power, long range, and a fast-growing aftermarket for serious trail and track riders.</div>
+      <div class="bc-tag">High Power</div>
+      <span class="bc-count" id="cnt-eridepro"></span>
     </div>
     <div class="bike-card" data-bike="super73" onclick="selectBike('super73',this)">
       <div class="bc-num">04</div>
@@ -477,10 +477,10 @@ const BIKES = {
     color: '#2979ff',
     models: ['MX3 / MX4 (Sting R)', 'XXX (X3)'],
   },
-  segway: {
-    label: 'Segway',
+  eridepro: {
+    label: 'E Ride Pro',
     color: '#00c853',
-    models: ['X160', 'X260'],
+    models: ['SS 2.0', 'SS 3.0'],
   },
   super73: {
     label: 'Super 73',
@@ -582,21 +582,23 @@ const PARTS = {
     { id:'tl25', model:'XXX (X3)', cat:'Frame / Body', name:'XXX Plastics Kit', brand:'Talaria', level:'beginner', desc:'XXX-specific body panels. NOT compatible with MX3 or MX4. Unique design.', price:115, badge:'new', link:'#' },
   ],
 
-  // ─── SEGWAY ───────────────────────────────────────────────────────────────
-  segway: [
-    { id:'sg1',  model:'X160', cat:'Power / Drivetrain', name:'X160 Battery Upgrade', brand:'3rd Party', level:'advanced', desc:'Higher capacity battery for the X160. More range for trail rides.', price:480, badge:'', link:'#' },
-    { id:'sg2',  model:'X160', cat:'Wheels', name:'X160 Supermoto Wheel Kit', brand:'Generic', level:'advanced', desc:'Street tire conversion for X160. Road-legal street setup.', price:240, badge:'', link:'#' },
-    { id:'sg3',  model:'X160', cat:'Brakes', name:'X160 Brake Upgrade', brand:'Galfer', level:'beginner', desc:'Rotor and pad upgrade for X160. Improved stopping power.', price:90, badge:'', link:'#' },
-    { id:'sg4',  model:'X160', cat:'Controls', name:'X160 Handlebar Upgrade', brand:'Renthal', level:'beginner', desc:'Renthal bars for X160. 28.6mm standard fitment.', price:75, badge:'', link:'#' },
-    { id:'sg5',  model:'X160', cat:'Extras', name:'X160 Skid Plate', brand:'Generic', level:'beginner', desc:'Aluminum bash plate for X160 underbelly protection.', price:55, badge:'', link:'#' },
-    { id:'sg6',  model:'X260', cat:'Power / Drivetrain', name:'X260 Battery Upgrade', brand:'3rd Party', level:'advanced', desc:'Extended range battery pack for the X260 platform.', price:650, badge:'hot', link:'#' },
-    { id:'sg7',  model:'X260', cat:'Power / Drivetrain', name:'X260 Controller Tune', brand:'EBMX', level:'advanced', desc:'Power tune for X260. Removes speed limiter and unlocks full output.', price:160, badge:'', link:'#' },
-    { id:'sg8',  model:'X260', cat:'Wheels', name:'X260 Supermoto Kit', brand:'Generic', level:'advanced', desc:'Full supermoto conversion for X260. Street-legal tire fitment.', price:290, badge:'', link:'#' },
-    { id:'sg9',  model:'X260', cat:'Brakes', name:'X260 Rotor Upgrade Kit', brand:'Galfer', level:'beginner', desc:'203mm rotor upgrade for front and rear on X260.', price:110, badge:'', link:'#' },
-    { id:'sg10', model:'X260', cat:'Suspension', name:'X260 Rear Shock Upgrade', brand:'DNM', level:'beginner', desc:'Adjustable rear shock for X260. Significantly better than OEM.', price:155, badge:'', link:'#' },
-    { id:'sg11', model:'X260', cat:'Controls', name:'X260 Handlebar Set', brand:'Renthal', level:'beginner', desc:'Renthal handlebar for X260. Motorcycle standard sizing.', price:80, badge:'', link:'#' },
-    { id:'sg12', model:'X260', cat:'Extras', name:'X260 Skid Plate', brand:'Generic', level:'beginner', desc:'Heavy-duty aluminum skid plate. Full belly protection for trail use.', price:65, badge:'', link:'#' },
-    { id:'sg13', model:'X260', cat:'Extras', name:'X260 License Plate Kit', brand:'Generic', level:'beginner', desc:'Street legal plate holder and lighting kit for road registration.', price:45, badge:'new', link:'#' },
+  // ─── E RIDE PRO ───────────────────────────────────────────────────────────
+  eridepro: [
+    // SS 3.0
+    { id:'ep1',  model:'SS 3.0', cat:'Power / Drivetrain', name:'428 Chain & 58T Sprocket Kit', brand:'Generic', level:'beginner', desc:'Replacement 428 chain and 58T rear sprocket for SS 3.0 maintenance or gearing changes.', price:75, badge:'', link:'#' },
+    { id:'ep2',  model:'SS 3.0', cat:'Power / Drivetrain', name:'72V 50Ah Replacement Battery', brand:'3rd Party', level:'advanced', desc:'Swappable 72V pack for the SS 3.0. Double your ride time with a spare.', price:1400, badge:'hot', link:'#' },
+    { id:'ep3',  model:'SS 3.0', cat:'Wheels', name:'19" / 18" Off-Road Tire Set', brand:'Generic', level:'beginner', desc:'Knobby front and rear tire set sized for the SS 3.0 19" front / 18" rear wheels.', price:160, badge:'', link:'#' },
+    { id:'ep4',  model:'SS 3.0', cat:'Brakes', name:'220mm Rotor & Pad Kit', brand:'Galfer', level:'beginner', desc:'Front and rear 220mm rotors with fresh pads. Restores or improves stopping power.', price:120, badge:'', link:'#' },
+    { id:'ep5',  model:'SS 3.0', cat:'Suspension', name:'Rear Shock Upgrade (SS 3.0)', brand:'DNM', level:'beginner', desc:'Adjustable rear shock for the SS 3.0. Better damping than stock for hard trail riding.', price:180, badge:'', link:'#' },
+    { id:'ep6',  model:'SS 3.0', cat:'Controls', name:'Handlebar Upgrade (SS 3.0)', brand:'Renthal', level:'beginner', desc:'Renthal bars for the SS 3.0. Standard motorcycle sizing, multiple bend options.', price:80, badge:'', link:'#' },
+    { id:'ep7',  model:'SS 3.0', cat:'Extras', name:'SS 3.0 Skid Plate', brand:'Generic', level:'beginner', desc:'Aluminum bash plate for underbelly and battery protection on rough trails.', price:65, badge:'new', link:'#' },
+    // SS 2.0
+    { id:'ep8',  model:'SS 2.0', cat:'Power / Drivetrain', name:'Chain & Sprocket Kit (SS 2.0)', brand:'Generic', level:'beginner', desc:'Replacement chain and rear sprocket kit for the SS 2.0. Easy maintenance swap.', price:70, badge:'', link:'#' },
+    { id:'ep9',  model:'SS 2.0', cat:'Power / Drivetrain', name:'Replacement Battery (SS 2.0)', brand:'3rd Party', level:'advanced', desc:'Replacement or spare battery pack for the SS 2.0. Confirm voltage and connector match.', price:1100, badge:'', link:'#' },
+    { id:'ep10', model:'SS 2.0', cat:'Brakes', name:'Rotor & Pad Kit (SS 2.0)', brand:'Galfer', level:'beginner', desc:'Rotor and pad upgrade for the SS 2.0. Improved stopping power.', price:110, badge:'', link:'#' },
+    { id:'ep11', model:'SS 2.0', cat:'Suspension', name:'Rear Shock Upgrade (SS 2.0)', brand:'DNM', level:'beginner', desc:'Adjustable rear shock for the SS 2.0. Noticeably better than OEM.', price:170, badge:'', link:'#' },
+    { id:'ep12', model:'SS 2.0', cat:'Controls', name:'Handlebar Upgrade (SS 2.0)', brand:'Renthal', level:'beginner', desc:'Renthal bars for the SS 2.0. Motorcycle standard sizing.', price:80, badge:'', link:'#' },
+    { id:'ep13', model:'SS 2.0', cat:'Extras', name:'SS 2.0 Skid Plate', brand:'Generic', level:'beginner', desc:'Aluminum skid plate for underbelly protection on trail rides.', price:60, badge:'', link:'#' },
   ],
 
   // ─── SUPER 73 ─────────────────────────────────────────────────────────────
