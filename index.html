@@ -4,7 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RipKit — Electric Dirt Bike Parts</title>
-<meta name="description" content="Browse 200+ aftermarket parts for Sur-Ron, Talaria, E Ride Pro, Super 73, and 79 Moto. Build your kit, save your list, share your wishlist. Free always.">
+<meta name="description" content="Browse 130+ aftermarket parts for Sur-Ron, Talaria, E Ride Pro, Super 73, and 79 Moto. Build your kit, save your list, share your wishlist. Free always.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RipKit">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RipKit">
+<meta property="og:title" content="RipKit — Electric Dirt Bike Parts">
+<meta property="og:description" content="Pick your bike, build your parts list, share it. Sur-Ron, Talaria, E Ride Pro, Super 73 and 79 Moto.">
+<meta property="og:url" content="https://ripkit.vercel.app/">
+<meta property="og:image" content="https://ripkit.vercel.app/icons/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -251,12 +269,12 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
   <div class="hero-left">
     <div class="hero-eyebrow">The Ultimate Mod Platform</div>
     <h1 class="hero-h1">Build Your<span>Perfect Rig</span></h1>
-    <p class="hero-sub">RipKit is the only platform built specifically for electric dirt bike riders. Browse 200+ hand-curated aftermarket parts for your exact bike, build your kit, save your list, and share it with anyone — all for free.</p>
+    <p class="hero-sub">RipKit is the only platform built specifically for electric dirt bike riders. Browse <span class="js-part-count">130+</span> hand-curated aftermarket parts for your exact bike, build your kit, save your list, and share it with anyone — all for free.</p>
     <a href="#select-bike" class="hero-cta" onclick="smoothTo('select-bike');return false;">Start Building →</a>
     <div class="hero-stats">
-      <div><span class="stat-num">200+</span><span class="stat-label">Parts Listed</span></div>
-      <div><span class="stat-num">5</span><span class="stat-label">Bike Platforms</span></div>
-      <div><span class="stat-num">13</span><span class="stat-label">Categories</span></div>
+      <div><span class="stat-num js-part-count">130+</span><span class="stat-label">Parts Listed</span></div>
+      <div><span class="stat-num js-bike-count">5</span><span class="stat-label">Bike Platforms</span></div>
+      <div><span class="stat-num js-cat-count">8</span><span class="stat-label">Categories</span></div>
       <div><span class="stat-num">FREE</span><span class="stat-label">Always</span></div>
     </div>
   </div>
@@ -315,12 +333,12 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
       <div class="how-step">
         <div class="how-num">02</div>
         <div class="how-step-title">Browse Parts</div>
-        <div class="how-step-desc">Filter by category and budget. 200+ curated upgrades from real brands — power, suspension, brakes and more.</div>
+        <div class="how-step-desc">Filter by category and budget. <span class="js-part-count">130+</span> curated upgrades from real brands — power, suspension, brakes and more.</div>
       </div>
       <div class="how-step">
         <div class="how-num">03</div>
         <div class="how-step-title">Build Your Kit</div>
-        <div class="how-step-desc">Add parts to your build list. See your running total. Save it with your email and come back anytime.</div>
+        <div class="how-step-desc">Add parts to your build list. See your running total. Your list saves on this device automatically, and you can email it to yourself.</div>
       </div>
       <div class="how-step">
         <div class="how-num">04</div>
@@ -403,7 +421,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
   <!-- Budget bar -->
   <div class="budget-bar">
     <span class="budget-label">Max Budget</span>
-    <span class="budget-val" id="budgetVal">$500</span>
+    <span class="budget-val" id="budgetVal">$2500</span>
     <input type="range" class="budget-slider" id="budgetSlider" min="20" max="2500" value="2500" oninput="onBudget(this.value)">
     <button class="budget-reset" onclick="resetBudget()">Reset</button>
   </div>
@@ -432,10 +450,10 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
       <span class="build-total" id="buildTotal">$0</span>
     </div>
     <div class="save-section">
-      <span class="save-label">Save your build — enter email to get a link back to this list:</span>
+      <span class="save-label">Email this build to yourself (opens your mail app):</span>
       <div class="save-row">
         <input class="email-input" type="email" placeholder="your@email.com" id="emailInput">
-        <button class="save-btn" onclick="saveBuild()">Save</button>
+        <button class="save-btn" onclick="saveBuild()">Email</button>
       </div>
     </div>
     <div class="share-link-row">
@@ -451,6 +469,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
   <div>
     <div class="footer-logo">RIP<span>KIT</span></div>
     <div class="footer-text">The electric dirt bike parts platform. Free always.</div>
+    <div class="footer-text" id="affDisclosure" style="display:none;margin-top:8px;max-width:520px">As an Amazon Associate, RipKit earns from qualifying purchases. Some links are affiliate links — they cost you nothing extra.</div>
   </div>
   <div class="footer-links">
     <a class="footer-link" href="#">About</a>
@@ -464,6 +483,25 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
+// ─── AFFILIATE SETTINGS ───────────────────────────────────────────────────────
+// Paste your Amazon Associates tracking ID here (looks like 'yourname-20').
+// Leave it blank until Amazon approves the account — links still work without it.
+const AFFILIATE = { amazonTag: '' };
+
+function amazonSearchUrl(q) {
+  let url = 'https://www.amazon.com/s?k=' + encodeURIComponent(q);
+  if (AFFILIATE.amazonTag) url += '&tag=' + encodeURIComponent(AFFILIATE.amazonTag);
+  return url;
+}
+
+// Real vendor link if the part has one, otherwise an Amazon search for that part.
+function shopLink(p, bikeKey) {
+  if (p.link && p.link !== '#') return { url: p.link, label: 'Shop →' };
+  const generic = /^(generic|3rd party)$/i.test(p.brand) || /oem/i.test(p.brand);
+  const query = [BIKES[bikeKey].label, generic ? '' : p.brand, p.name].filter(Boolean).join(' ');
+  return { url: amazonSearchUrl(query), label: 'Find on Amazon →' };
+}
+
 // ─── PARTS DATABASE ───────────────────────────────────────────────────────────
 
 const BIKES = {
@@ -605,6 +643,12 @@ const PARTS = {
 
   // ─── SUPER 73 ─────────────────────────────────────────────────────────────
   super73: [
+    // Batteries — prices from the makers' own sites (Dec 2026); "from" prices vary by configuration
+    { id:'s29', model:['R Series','S Series','Z Series'], cat:'Power / Drivetrain', name:'Chi Battery Systems — The Ranger Range Extender', brand:'Chi Battery Systems', level:'beginner', desc:'Plug-and-play second battery: 25Ah / 1170Wh (LG 21700 cells). Runs alongside your stock battery on the stock charger, no modifications. Fits S2, R, RX and ZX (Z Miami / Z Adventure) — not the Z1.', price:699, badge:'hot', link:'https://chibatterysystems.com/products/ranger' },
+    { id:'s30', model:['R Series','S Series','Z Series'], cat:'Power / Drivetrain', name:"'Atlas' 48V Range Extender Battery", brand:'Powerful Lithium', level:'beginner', desc:'Second battery that adds range to R, RX, S2 and ZX. Listed from $850 — final price depends on configuration.', price:850, badge:'', link:'https://powerfullithium.com/collections/super73' },
+    { id:'s31', model:'Z Series', cat:'Power / Drivetrain', name:"'Ares' 36V Range Extender Battery (Z1)", brand:'Powerful Lithium', level:'beginner', desc:'Range extender made for the Z1. Listed from $800 — final price depends on configuration.', price:800, badge:'', link:'https://powerfullithium.com/collections/super73' },
+    { id:'s32', model:['R Series','S Series'], cat:'Power / Drivetrain', name:"'Electra' 72V Frame Battery", brand:'Powerful Lithium', level:'advanced', desc:'Full 72V power upgrade for R, RX and S2. Needs an aftermarket controller and a frame bag to mount. Listed from $1,900.', price:1900, badge:'', link:'https://powerfullithium.com/collections/super73' },
+
     // R Series
     { id:'s1',  model:'R Series', cat:'Power / Drivetrain', name:'R Series Battery Upgrade', brand:'3rd Party', level:'advanced', desc:'Higher capacity battery for R, RX, and Adventure models. More range, more power.', price:780, badge:'hot', link:'#' },
     { id:'s2',  model:'R Series', cat:'Power / Drivetrain', name:'R Series Controller Tune', brand:'Generic', level:'advanced', desc:'Limited controller tuning options for R series. Unlocks speed cap.', price:120, badge:'', link:'#' },
@@ -830,7 +874,7 @@ function renderParts() {
           <div class="part-price-sub">est. retail</div>
         </div>
         <div class="part-actions">
-          <a class="shop-link" href="${p.link}" target="_blank">Shop →</a>
+          <a class="shop-link" href="${shopLink(p, activeBike).url}" target="_blank" rel="noopener sponsored">${shopLink(p, activeBike).label}</a>
           <button class="add-btn ${inBuild?'added':''}" id="addbtn-${p.id}" onclick="togglePart('${p.id}')">
             ${inBuild?'✓':'+'}
           </button>
@@ -850,7 +894,7 @@ function onBudget(val) {
 function resetBudget() {
   budgetMax = 2500;
   document.getElementById('budgetSlider').value = 2500;
-  document.getElementById('budgetVal').textContent = '$2000';
+  document.getElementById('budgetVal').textContent = '$2500';
   renderSidebar();
   renderParts();
 }
@@ -877,6 +921,7 @@ function togglePart(id) {
     buildList.splice(idx, 1);
     showToast(`${part.name} removed`);
   }
+  persistBuild();
 
   // Update button state
   const btn = document.getElementById(`addbtn-${id}`);
@@ -891,6 +936,7 @@ function togglePart(id) {
 
 function removePart(id) {
   buildList = buildList.filter(b => b.id !== id);
+  persistBuild();
   updateBuildPanel();
   // Refresh add button if part is visible
   const btn = document.getElementById(`addbtn-${id}`);
@@ -932,13 +978,20 @@ function toggleBuild() {
 // ─── SAVE / SHARE ─────────────────────────────────────────────────────────────
 function saveBuild() {
   const email = document.getElementById('emailInput').value.trim();
-  if (!email) { showToast('Enter your email first'); return; }
-  showToast('Build saved! Check your email.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email first'); return; }
+  if (!buildList.length) { showToast('Add some parts first'); return; }
+  generateLink();
+  const total = buildList.reduce((s, b) => s + b.price, 0);
+  const lines = buildList.map(b => `- ${b.name} ($${b.price})`).join('\n');
+  const body = `My ${BIKES[activeBike].label} build on RipKit\n\n${lines}\n\nEstimated total: $${total.toLocaleString()}\n\nOpen this list again: ${document.getElementById('shareLinkInput').value}`;
+  window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('My RipKit build')}&body=${encodeURIComponent(body)}`;
+  showToast('Opening your email app…');
 }
 
 function generateLink() {
+  if (!buildList.length) { showToast('Add some parts first'); return; }
   const data = btoa(JSON.stringify({ bike: activeBike, parts: buildList.map(b => b.id) }));
-  const link = `${window.location.href.split('?')[0]}?build=${data}`;
+  const link = `${window.location.href.split('?')[0].split('#')[0]}?build=${encodeURIComponent(data)}`;
   document.getElementById('shareLinkInput').value = link;
   showToast('Link generated!');
 }
@@ -970,6 +1023,74 @@ window.addEventListener('DOMContentLoaded', () => {
   renderModelTabs();
   renderSidebar();
 });
+
+// ─── SAVED BUILD (this device) + SHARED LINKS ─────────────────────────────────
+const STORE_KEY = 'ripkit.build.v1';
+
+function persistBuild() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ bike: activeBike, parts: buildList.map(b => b.id) }));
+  } catch (e) { /* private mode / storage blocked: the build just won't persist */ }
+}
+
+function restoreBuild(data) {
+  if (!data || !BIKES[data.bike] || !Array.isArray(data.parts)) return false;
+  const everyPart = Object.entries(PARTS).flatMap(([bike, list]) => list.map(p => ({ p, bike })));
+  const found = data.parts.map(id => everyPart.find(x => x.p.id === id)).filter(Boolean);
+  if (!found.length) return false;
+  buildList = found.map(({ p, bike }) => ({ id: p.id, name: p.name, cat: p.cat, price: p.price, bike }));
+
+  // Jump to the bike and variant of the first part that belongs to it
+  activeBike = data.bike;
+  const first = (found.find(x => x.bike === data.bike) || found[0]).p;
+  const models = Array.isArray(first.model) ? first.model : [first.model];
+  activeModel = models.find(m => BIKES[activeBike].models.includes(m)) || BIKES[activeBike].models[0];
+  activeCat = 'All';
+
+  document.querySelectorAll('.bike-card').forEach(c => c.classList.toggle('active', c.dataset.bike === activeBike));
+  document.querySelectorAll('.sc-card').forEach(c => {
+    const oc = c.getAttribute('onclick') || '';
+    c.classList.toggle('active', oc.includes(`'${activeBike}'`));
+  });
+  const bike = BIKES[activeBike];
+  const labelEl = document.getElementById('bikeLabel');
+  labelEl.textContent = bike.label;
+  labelEl.style.color = bike.color;
+  document.getElementById('buildBikeLabel').textContent = bike.label + ' — Parts List';
+  renderModelTabs();
+  renderSidebar();
+  renderParts();
+  updateBuildPanel();
+  return true;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  // Live numbers instead of hard-coded claims
+  const total = Object.values(PARTS).flat();
+  const cats = new Set(total.map(p => p.cat));
+  document.querySelectorAll('.js-part-count').forEach(el => el.textContent = (Math.floor(total.length / 10) * 10) + '+');
+  document.querySelectorAll('.js-bike-count').forEach(el => el.textContent = Object.keys(BIKES).length);
+  document.querySelectorAll('.js-cat-count').forEach(el => el.textContent = cats.size);
+  if (AFFILIATE.amazonTag) document.getElementById('affDisclosure').style.display = 'block';
+
+  // A shared link wins over whatever was saved on this device
+  let loaded = false;
+  try {
+    const param = new URLSearchParams(window.location.search).get('build');
+    if (param) {
+      loaded = restoreBuild(JSON.parse(atob(param)));
+      if (loaded) { showToast('Loaded the shared build'); toggleBuild(); smoothTo('partsSection'); }
+    }
+  } catch (e) { /* bad or hand-edited link: ignore it */ }
+  if (!loaded) {
+    try { restoreBuild(JSON.parse(localStorage.getItem(STORE_KEY))); } catch (e) {}
+  }
+});
+
+// ─── INSTALLABLE APP (PWA) ────────────────────────────────────────────────────
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>
