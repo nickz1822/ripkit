@@ -39,7 +39,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
 .logo{font-size:22px;font-weight:900;letter-spacing:2px;color:#fff;text-decoration:none}
 .logo span{color:var(--orange)}
 .logo small{font-size:10px;font-weight:400;color:var(--muted);letter-spacing:3px;margin-left:6px}
-.nav-right{display:flex;align-items:center;gap:20px}
+.nav-tabs{display:flex;align-items:stretch;gap:4px;height:100%}
 .nav-label{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
 .build-btn{background:var(--orange);color:#fff;border:none;cursor:pointer;padding:8px 20px;font-size:13px;font-weight:700;letter-spacing:2px;font-family:var(--font);display:flex;align-items:center;gap:8px;text-transform:uppercase;transition:background .2s}
 .build-btn:hover{background:#ff6a2a}
@@ -123,8 +123,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
 .model-tab.active{border-color:var(--orange);background:var(--odim);color:var(--orange)}
 
 /* PARTS SECTION */
-.parts-section{max-width:1280px;margin:0 auto;padding:0 60px 80px;display:none}
-.parts-section.visible{display:block}
+.parts-section{max-width:1280px;margin:0 auto;padding:0 60px 80px}
 .parts-header{display:flex;align-items:center;justify-content:space-between;padding:36px 0 20px;border-top:1px solid var(--border);margin-top:24px}
 .parts-heading{font-size:11px;letter-spacing:4px;color:var(--muted);text-transform:uppercase}
 .parts-heading span{color:var(--orange);margin-right:12px}
@@ -171,9 +170,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
 .add-btn.added{background:#00c853}
 .no-results{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);font-size:14px;font-family:sans-serif}
 
-/* BUILD PANEL */
-.build-panel{position:fixed;top:0;right:-460px;width:440px;height:100vh;background:#141414;border-left:1px solid var(--border);z-index:200;display:flex;flex-direction:column;transition:right .35s cubic-bezier(.4,0,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.5)}
-.build-panel.open{right:0}
+/* BUILD VIEW */
 .build-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);flex-shrink:0}
 .build-title{font-size:14px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
 .build-close{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px;transition:color .2s}
@@ -224,6 +221,48 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
 .back-top.visible{display:flex}
 .back-top:hover{background:#ff6a2a}
 
+.nav-tab{background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);font-family:var(--font);font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0 18px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:color .2s}
+.nav-tab:hover{color:#fff}
+.nav-tab.active{color:#fff;border-bottom-color:var(--orange)}
+.nav-tab .build-count{background:var(--orange);color:#fff}
+.view{display:none}
+.view.active{display:block}
+#view-parts,#view-build{padding-top:56px}
+.to-build,.to-parts{background:none;border:1px solid var(--orange);color:var(--orange);font-family:var(--font);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;padding:9px 16px;cursor:pointer;transition:all .2s}
+.to-build:hover,.to-parts:hover{background:var(--orange);color:#fff}
+.to-parts{width:100%;margin-top:10px}
+.bike-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
+.bike-tab{flex:0 0 auto;background:var(--bg2);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;padding:9px 16px;cursor:pointer;transition:all .2s;border-bottom:3px solid transparent}
+.bike-tab:hover{color:#fff}
+.bike-tab.active{color:#fff;border-bottom-color:var(--tab-color,var(--orange));background:var(--bg3)}
+.bv-wrap{max-width:1280px;margin:0 auto;padding:24px 40px 80px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr);gap:28px;align-items:start}
+.bv-left{position:sticky;top:72px;min-width:0}
+.bv-right{min-width:0}
+.bv-viewer{position:relative;height:min(58vh,540px);min-height:320px;background:radial-gradient(ellipse at 50% 75%,#2e1709 0%,#161616 62%);border:1px solid var(--border);overflow:hidden}
+.bv-viewer canvas{width:100%;height:100%;display:block;cursor:grab}
+.bv-viewer canvas:active{cursor:grabbing}
+.bv-name{position:absolute;top:14px;left:16px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:700}
+.bv-hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;pointer-events:none}
+.bv-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--muted);font-family:sans-serif;font-size:14px;line-height:1.6}
+.bv-fallback[hidden]{display:none}
+.bv-chips-title{margin:18px 0 10px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.bv-chips-title span{letter-spacing:1px;text-transform:none;opacity:.7}
+.bv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bv-chip{background:var(--bg2);border:1px solid var(--border);color:var(--muted);padding:7px 12px;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;cursor:pointer;font-family:var(--font)}
+.bv-chip b{color:#555;font-weight:700}
+.bv-chip.on{border-color:var(--orange);color:#fff;background:var(--odim)}
+.bv-chip.on b{color:var(--orange)}
+.bv-note{margin-top:14px;font-size:12px;color:var(--muted);font-family:sans-serif;line-height:1.5}
+.bv-right{background:#141414;border:1px solid var(--border);display:flex;flex-direction:column}
+.bv-right .build-items{max-height:460px}
+@media(max-width:900px){
+  .bv-wrap{grid-template-columns:minmax(0,1fr);padding:16px 16px 60px}
+  .bv-left{position:static}
+  .nav-tab{padding:0 10px;font-size:12px;letter-spacing:1px}
+  .logo small{display:none}
+  .nav{padding:0 14px}
+}
+
 /* RESPONSIVE */
 @media(max-width:1024px){
   .hero{grid-template-columns:1fr}
@@ -255,15 +294,16 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
 
 <!-- NAV -->
 <nav class="nav">
-  <a class="logo" href="#">RIP<span>KIT</span> <small>BETA</small></a>
-  <div class="nav-right">
-    <span class="nav-label">Electric Dirt Bike Parts</span>
-    <button class="build-btn" onclick="toggleBuild()">
-      MY BUILD <span class="build-count" id="buildCount">0</span>
-    </button>
+  <a class="logo" href="#home" onclick="showView('home');return false;">RIP<span>KIT</span> <small>BETA</small></a>
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" data-view="home" onclick="showView('home')">Home</button>
+    <button class="nav-tab" data-view="parts" onclick="showView('parts')">Parts</button>
+    <button class="nav-tab build-tab" data-view="build" onclick="showView('build')">My Build <span class="build-count" id="buildCount">0</span></button>
   </div>
 </nav>
 
+
+<div class="view active" id="view-home">
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
@@ -411,11 +451,16 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
   </div>
 </div>
 
+</div><!-- /view-home -->
+
+<div class="view" id="view-parts">
 <!-- PARTS SECTION -->
 <div class="parts-section" id="partsSection">
   <div class="parts-header">
-    <div class="parts-heading"><span>02</span>Browse Parts — <span id="bikeLabel" style="color:#FF4D00"></span></div>
+    <div class="parts-heading">Browse Parts — <span id="bikeLabel" style="color:#FF4D00"></span></div>
+    <button class="to-build" onclick="showView('build')">See it on the bike →</button>
   </div>
+  <div class="bike-tabs js-bike-tabs"></div>
   <!-- Model tabs -->
   <div class="model-tabs" id="modelTabs"></div>
   <!-- Budget bar -->
@@ -434,35 +479,51 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
   </div>
 </div>
 
-<!-- BUILD PANEL -->
-<div class="build-panel" id="buildPanel">
-  <div class="build-header">
-    <div class="build-title">My Build</div>
-    <button class="build-close" onclick="toggleBuild()">✕</button>
-  </div>
-  <div class="build-bike-label" id="buildBikeLabel">No bike selected</div>
-  <div class="build-items" id="buildItems">
-    <div class="build-empty">No parts added yet.<br>Select a bike and start adding parts to your build.</div>
-  </div>
-  <div class="build-footer">
-    <div class="build-total-row">
-      <span class="build-total-label">Estimated Total</span>
-      <span class="build-total" id="buildTotal">$0</span>
+</div><!-- /view-parts -->
+
+<!-- MY BUILD VIEW -->
+<div class="view" id="view-build">
+<div class="bv-wrap">
+  <div class="bv-left">
+    <div class="bike-tabs js-bike-tabs"></div>
+    <div class="bv-viewer">
+      <canvas id="bikeCanvas"></canvas>
+      <div class="bv-fallback" id="bvFallback" hidden>3D view needs WebGL, which this browser has turned off. Your parts list still works on the right.</div>
+      <div class="bv-name" id="bvName"></div>
+      <div class="bv-hint">Drag to spin · pinch or scroll to zoom</div>
     </div>
-    <div class="save-section">
-      <span class="save-label">Email this build to yourself (opens your mail app):</span>
-      <div class="save-row">
-        <input class="email-input" type="email" placeholder="your@email.com" id="emailInput">
-        <button class="save-btn" onclick="saveBuild()">Email</button>
+    <div class="bv-chips-title">What's upgraded on your bike <span>(tap one to light it up)</span></div>
+    <div class="bv-chips" id="bvChips"></div>
+    <div class="bv-note">This is a simplified illustration — proportions are approximate and parts show as color or size changes, not exact looks. Always check fitment with the seller.</div>
+  </div>
+  <div class="bv-right">
+    <div class="build-header"><div class="build-title">My Build</div></div>
+    <div class="build-bike-label" id="buildBikeLabel">No bike selected</div>
+    <div class="build-items" id="buildItems">
+      <div class="build-empty">No parts added yet.<br>Pick parts on the Parts tab and watch your bike change here.</div>
+    </div>
+    <div class="build-footer">
+      <div class="build-total-row">
+        <span class="build-total-label">Estimated Total</span>
+        <span class="build-total" id="buildTotal">$0</span>
       </div>
+      <div class="save-section">
+        <span class="save-label">Email this build to yourself (opens your mail app):</span>
+        <div class="save-row">
+          <input class="email-input" type="email" placeholder="your@email.com" id="emailInput">
+          <button class="save-btn" onclick="saveBuild()">Email</button>
+        </div>
+      </div>
+      <div class="share-link-row">
+        <input class="share-link-input" type="text" id="shareLinkInput" placeholder="Generate a link to share..." readonly>
+        <button class="copy-btn" onclick="copyLink()">Copy</button>
+      </div>
+      <button class="share-btn" onclick="generateLink()">Generate Shareable Link</button>
+      <button class="to-parts" onclick="showView('parts')">+ Add more parts</button>
     </div>
-    <div class="share-link-row">
-      <input class="share-link-input" type="text" id="shareLinkInput" placeholder="Generate a link to share..." readonly>
-      <button class="copy-btn" onclick="copyLink()">Copy</button>
-    </div>
-    <button class="share-btn" onclick="generateLink()">Generate Shareable Link</button>
   </div>
 </div>
+</div><!-- /view-build -->
 
 <!-- FOOTER -->
 <footer class="site-footer">
@@ -472,10 +533,10 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
     <div class="footer-text" id="affDisclosure" style="display:none;margin-top:8px;max-width:520px">As an Amazon Associate, RipKit earns from qualifying purchases. Some links are affiliate links — they cost you nothing extra.</div>
   </div>
   <div class="footer-links">
-    <a class="footer-link" href="#">About</a>
-    <a class="footer-link" href="#">Submit a Part</a>
-    <a class="footer-link" href="#">Community</a>
-    <a class="footer-link" href="#">Contact</a>
+    <a class="footer-link" href="#" onclick="return false;">About</a>
+    <a class="footer-link" href="#" onclick="return false;">Submit a Part</a>
+    <a class="footer-link" href="#" onclick="return false;">Community</a>
+    <a class="footer-link" href="#" onclick="return false;">Contact</a>
   </div>
 </footer>
 
@@ -737,7 +798,6 @@ let buildList = []; // { id, name, cat, price, bike }
 window.addEventListener('DOMContentLoaded', () => {
   updatePartCounts();
   renderParts();
-  document.getElementById('partsSection').classList.add('visible');
   updateBuildPanel();
   window.addEventListener('scroll', () => {
     document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
@@ -745,63 +805,46 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 // ─── BIKE SELECTION ───────────────────────────────────────────────────────────
-function selectBike(bikeKey, cardEl) {
-  if (activeBike === bikeKey) return;
-  activeBike = bikeKey;
-  activeModel = BIKES[bikeKey].models[0];
-  activeCat = 'All';
-  budgetMax = 2500;
-  document.getElementById('budgetSlider').value = 2500;
+function selectBike(bikeKey) { chooseBike(bikeKey, true); }
+function heroSelect(bikeKey) { chooseBike(bikeKey, true); }
 
-  // Update bike card active states
-  document.querySelectorAll('.bike-card').forEach(c => c.classList.remove('active'));
-  cardEl.classList.add('active');
-
-  // Update hero showcase active state
-  document.querySelectorAll('.sc-card').forEach(c => {
-    c.classList.toggle('active', c.getAttribute('onclick') && c.getAttribute('onclick').includes(`'${bikeKey}'`));
-  });
-
-  // Update parts heading label
-  const bike = BIKES[bikeKey];
-  const labelEl = document.getElementById('bikeLabel');
-  labelEl.textContent = bike.label;
-  labelEl.style.color = bike.color;
-
-  // Update build panel bike label
-  document.getElementById('buildBikeLabel').textContent = bike.label + ' — Parts List';
-
-  renderModelTabs();
-  renderSidebar();
-  renderParts();
+function chooseBike(key, go) {
+  if (!BIKES[key]) return;
+  if (activeBike !== key) {
+    activeBike = key;
+    activeModel = BIKES[key].models[0];
+    activeCat = 'All';
+    budgetMax = 2500;
+    document.getElementById('budgetSlider').value = 2500;
+    document.getElementById('budgetVal').textContent = '$2500';
+  }
+  syncBikeUI();
+  if (go) showView('parts');
 }
 
-function heroSelect(bikeKey, scCard) {
-  // Sync hero showcase
-  document.querySelectorAll('.sc-card').forEach(c => c.classList.remove('active'));
-  scCard.classList.add('active');
-
-  // Sync main bike cards
-  document.querySelectorAll('.bike-card').forEach(c => {
-    c.classList.toggle('active', c.dataset.bike === bikeKey);
+// Refresh everything that depends on which bike is picked
+function syncBikeUI() {
+  document.querySelectorAll('.bike-card').forEach(c => c.classList.toggle('active', c.dataset.bike === activeBike));
+  document.querySelectorAll('.sc-card').forEach(c => {
+    const oc = c.getAttribute('onclick') || '';
+    c.classList.toggle('active', oc.includes(`'${activeBike}'`));
   });
-
-  activeBike = bikeKey;
-  activeModel = BIKES[bikeKey].models[0];
-  activeCat = 'All';
-  budgetMax = 2500;
-  document.getElementById('budgetSlider').value = 2500;
-
-  const bike = BIKES[bikeKey];
+  const bike = BIKES[activeBike];
   const labelEl = document.getElementById('bikeLabel');
   labelEl.textContent = bike.label;
   labelEl.style.color = bike.color;
   document.getElementById('buildBikeLabel').textContent = bike.label + ' — Parts List';
-
+  renderBikeTabs();
   renderModelTabs();
   renderSidebar();
   renderParts();
-  smoothTo('select-bike');
+  updateBuildPanel();
+}
+
+function renderBikeTabs() {
+  const html = Object.entries(BIKES).map(([k, b]) =>
+    `<button class="bike-tab ${k === activeBike ? 'active' : ''}" style="--tab-color:${b.color}" onclick="chooseBike('${k}')">${b.label}</button>`).join('');
+  document.querySelectorAll('.js-bike-tabs').forEach(el => el.innerHTML = html);
 }
 
 // ─── MODEL TABS ───────────────────────────────────────────────────────────────
@@ -964,18 +1007,20 @@ function removePart(id) {
 }
 
 function updateBuildPanel() {
-  const count = buildList.length;
+  const mine = buildList.filter(b => b.bike === activeBike);
+  const count = mine.length;
   document.getElementById('buildCount').textContent = count;
 
   const itemsEl = document.getElementById('buildItems');
   if (!count) {
-    itemsEl.innerHTML = '<div class="build-empty">No parts added yet.<br>Select a bike and start adding parts to your build.</div>';
+    itemsEl.innerHTML = '<div class="build-empty">No parts added yet.<br>Pick parts on the Parts tab and watch your bike change here.</div>';
     document.getElementById('buildTotal').textContent = '$0';
+    syncModel();
     return;
   }
 
-  const total = buildList.reduce((s, b) => s + b.price, 0);
-  itemsEl.innerHTML = buildList.map(b => `
+  const total = mine.reduce((s, b) => s + b.price, 0);
+  itemsEl.innerHTML = mine.map(b => `
     <div class="build-item">
       <div>
         <div class="build-item-name">${b.name}</div>
@@ -988,29 +1033,30 @@ function updateBuildPanel() {
     </div>
   `).join('');
   document.getElementById('buildTotal').textContent = `$${total.toLocaleString()}`;
+  syncModel();
 }
 
 // ─── BUILD PANEL TOGGLE ───────────────────────────────────────────────────────
-function toggleBuild() {
-  document.getElementById('buildPanel').classList.toggle('open');
-}
+function toggleBuild() { showView('build'); }
 
 // ─── SAVE / SHARE ─────────────────────────────────────────────────────────────
 function saveBuild() {
   const email = document.getElementById('emailInput').value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email first'); return; }
-  if (!buildList.length) { showToast('Add some parts first'); return; }
+  const mine = buildList.filter(b => b.bike === activeBike);
+  if (!mine.length) { showToast('Add some parts first'); return; }
   generateLink();
-  const total = buildList.reduce((s, b) => s + b.price, 0);
-  const lines = buildList.map(b => `- ${b.name} ($${b.price})`).join('\n');
+  const total = mine.reduce((s, b) => s + b.price, 0);
+  const lines = mine.map(b => `- ${b.name} ($${b.price})`).join('\n');
   const body = `My ${BIKES[activeBike].label} build on RipKit\n\n${lines}\n\nEstimated total: $${total.toLocaleString()}\n\nOpen this list again: ${document.getElementById('shareLinkInput').value}`;
   window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('My RipKit build')}&body=${encodeURIComponent(body)}`;
   showToast('Opening your email app…');
 }
 
 function generateLink() {
-  if (!buildList.length) { showToast('Add some parts first'); return; }
-  const data = btoa(JSON.stringify({ bike: activeBike, parts: buildList.map(b => b.id) }));
+  const mine = buildList.filter(b => b.bike === activeBike);
+  if (!mine.length) { showToast('Add some parts first'); return; }
+  const data = btoa(JSON.stringify({ bike: activeBike, parts: mine.map(b => b.id) }));
   const link = `${window.location.href.split('?')[0].split('#')[0]}?build=${encodeURIComponent(data)}`;
   document.getElementById('shareLinkInput').value = link;
   showToast('Link generated!');
@@ -1040,6 +1086,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('bikeLabel').textContent = bike.label;
   document.getElementById('bikeLabel').style.color = bike.color;
   document.getElementById('buildBikeLabel').textContent = bike.label + ' — Parts List';
+  renderBikeTabs();
   renderModelTabs();
   renderSidebar();
 });
@@ -1049,7 +1096,7 @@ const STORE_KEY = 'ripkit.build.v1';
 
 function persistBuild() {
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({ bike: activeBike, parts: buildList.map(b => b.id) }));
+    localStorage.setItem(STORE_KEY, JSON.stringify({ bike: activeBike, parts: buildList.filter(b => b.bike === activeBike).map(b => b.id) }));
   } catch (e) { /* private mode / storage blocked: the build just won't persist */ }
 }
 
@@ -1067,20 +1114,7 @@ function restoreBuild(data) {
   activeModel = models.find(m => BIKES[activeBike].models.includes(m)) || BIKES[activeBike].models[0];
   activeCat = 'All';
 
-  document.querySelectorAll('.bike-card').forEach(c => c.classList.toggle('active', c.dataset.bike === activeBike));
-  document.querySelectorAll('.sc-card').forEach(c => {
-    const oc = c.getAttribute('onclick') || '';
-    c.classList.toggle('active', oc.includes(`'${activeBike}'`));
-  });
-  const bike = BIKES[activeBike];
-  const labelEl = document.getElementById('bikeLabel');
-  labelEl.textContent = bike.label;
-  labelEl.style.color = bike.color;
-  document.getElementById('buildBikeLabel').textContent = bike.label + ' — Parts List';
-  renderModelTabs();
-  renderSidebar();
-  renderParts();
-  updateBuildPanel();
+  syncBikeUI();
   return true;
 }
 
@@ -1099,13 +1133,97 @@ window.addEventListener('DOMContentLoaded', () => {
     const param = new URLSearchParams(window.location.search).get('build');
     if (param) {
       loaded = restoreBuild(JSON.parse(atob(param)));
-      if (loaded) { showToast('Loaded the shared build'); toggleBuild(); smoothTo('partsSection'); }
+      if (loaded) { showToast('Loaded the shared build'); showView('build'); }
     }
   } catch (e) { /* bad or hand-edited link: ignore it */ }
   if (!loaded) {
     try { restoreBuild(JSON.parse(localStorage.getItem(STORE_KEY))); } catch (e) {}
   }
 });
+
+// ─── TABS: HOME / PARTS / MY BUILD ────────────────────────────────────────────
+const VIEWS = ['home', 'parts', 'build'];
+let currentView = 'home';
+const hashView = () => { const h = location.hash.replace('#', ''); return VIEWS.includes(h) ? h : 'home'; };
+
+function showView(name, opts = {}) {
+  if (!VIEWS.includes(name)) name = 'home';
+  currentView = name;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
+  if (!opts.noHash && location.hash !== '#' + name) history.pushState(null, '', location.pathname + location.search + '#' + name);
+  window.scrollTo(0, 0);
+  if (name === 'build') enterBuildView(); else if (viewer) viewer.stop();
+}
+window.addEventListener('popstate', () => showView(hashView(), { noHash: true }));
+window.addEventListener('DOMContentLoaded', () => {
+  if (hashView() !== 'home') showView(hashView(), { noHash: true });
+});
+
+// ─── 3D BIKE ──────────────────────────────────────────────────────────────────
+let viewer = null, viewerPromise = null;
+
+// Which part of the bike does a catalog part change?
+function compOf(p) {
+  const t = (p.name + ' ' + p.cat).toLowerCase();
+  if (/charger/.test(t)) return null;
+  if (/battery|extender|power pack|\bpack\b/.test(t)) return 'battery';
+  if (/controller|display/.test(t)) return 'controller';
+  if (/motor/.test(t)) return 'motor';
+  if (/chain|sprocket|belt|gearbox|clutch/.test(t)) return 'drivetrain';
+  if (p.cat === 'Wheels') return 'wheels';
+  if (p.cat === 'Brakes') return 'brakes';
+  if (p.cat === 'Suspension') return 'suspension';
+  if (p.cat === 'Controls') return 'controls';
+  if (/seat/.test(t)) return 'seat';
+  if (/light|lamp/.test(t)) return 'lights';
+  if (p.cat === 'Frame / Body') return 'body';
+  return null;
+}
+const COMP_LABELS = { battery: 'Battery', motor: 'Motor', controller: 'Controller', drivetrain: 'Drivetrain', wheels: 'Wheels', brakes: 'Brakes', suspension: 'Suspension', controls: 'Bars / Controls', seat: 'Seat', body: 'Body', lights: 'Lights' };
+
+function buildFlags() {
+  const flags = {}, names = {};
+  const all = PARTS[activeBike] || [];
+  buildList.filter(b => b.bike === activeBike).forEach(b => {
+    const part = all.find(p => p.id === b.id);
+    const c = part && compOf(part);
+    if (c) { flags[c] = true; (names[c] = names[c] || []).push(b.name); }
+  });
+  return { flags, names };
+}
+
+function renderBuildChips(names) {
+  document.getElementById('bvChips').innerHTML = Object.entries(COMP_LABELS).map(([k, label]) => {
+    const on = names[k];
+    return `<button class="bv-chip ${on ? 'on' : ''}" ${on ? `title="${on.join(', ').replace(/"/g, '&quot;')}"` : ''} onclick="viewer && viewer.highlight('${k}')">${label} <b>${on ? '· ' + on.length + (on.length > 1 ? ' parts' : ' part') : '· stock'}</b></button>`;
+  }).join('');
+}
+
+function syncModel() {
+  const { flags, names } = buildFlags();
+  renderBuildChips(names);
+  document.getElementById('bvName').textContent = BIKES[activeBike].label + (Object.keys(flags).length ? ' — your build' : ' — stock');
+  if (viewer && currentView === 'build') viewer.setBike(activeBike, flags);
+}
+
+async function enterBuildView() {
+  syncModel();
+  try {
+    if (!viewerPromise) viewerPromise = import('./bike3d.js').then(m => {
+      const v = m.createViewer(document.getElementById('bikeCanvas'));
+      if (!v) throw new Error('no webgl');
+      return v;
+    });
+    viewer = await viewerPromise;
+    window.__viewer = viewer;
+    if (currentView !== 'build') return;
+    viewer.setBike(activeBike, buildFlags().flags);
+    viewer.start();
+  } catch (e) {
+    document.getElementById('bvFallback').hidden = false;
+  }
+}
 
 // ─── INSTALLABLE APP (PWA) ────────────────────────────────────────────────────
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

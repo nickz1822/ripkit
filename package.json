@@ -1,0 +1,6 @@
+{
+  "name": "ripkit",
+  "private": true,
+  "scripts": { "build:3d": "esbuild src/bike3d.src.js --bundle --minify --format=esm --outfile=bike3d.js" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.187.0" }
+}

@@ -59,3 +59,13 @@ After changing the install files, bump `CACHE_VERSION` in `sw.js` so phones pick
 - Footer links (About, Submit a Part, Community, Contact) don't go anywhere yet.
 - Many parts still use an Amazon search link instead of a specific product link.
 - `ripkit.pdf` is an old snapshot of an earlier design.
+
+
+## Tabs and the 3D bike
+
+The site has three tabs: Home, Parts and My Build. My Build shows a spinnable 3D bike that changes with the parts you pick
+(battery, motor, controller, wheels, brakes, suspension, bars, seat, body, lights, drivetrain).
+
+- `src/bike3d.src.js` is the readable source. `bike3d.js` is the built file the site loads.
+- After editing the source, run `npm install` once, then `npm run build:3d`, and commit both files.
+- `compOf()` in `index.html` decides which part of the bike each catalog part changes (based on its name and category).
