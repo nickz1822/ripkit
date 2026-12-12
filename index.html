@@ -550,7 +550,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
   <p>Some links on RipKit are or may become affiliate links, which means RipKit may earn a small commission if you buy, at no extra cost to you. That never changes the price you pay.</p>
 
   <h2>Privacy</h2>
-  <p>RipKit has no accounts and doesn't collect your personal information. Your build is saved on your own device. The email button only opens your own mail app with your list filled in. Share links contain just your bike and the parts you picked. When you click a link to a seller, that seller's own privacy policy applies.</p>
+  <p>RipKit has no accounts and doesn't collect your personal information. We count visits with anonymous analytics (no cookies, no names or emails) so we know which pages and bikes people use. Your build is saved on your own device. The email button only opens your own mail app with your list filled in. Share links contain just your bike and the parts you picked. When you click a link to a seller, that seller's own privacy policy applies.</p>
 
   <h2>Not affiliated</h2>
   <p>RipKit is an independent site. Sur-Ron, Talaria, E Ride Pro, Super 73, 79Bike and the part brands listed are trademarks of their owners and are used only to say what a part fits. The 3D bike is a simplified illustration, not an official model.</p>
@@ -1283,5 +1283,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 </script>
+<!-- Visitor counts: Vercel Web Analytics (anonymous, no cookies). Turn it on in the Vercel dashboard under Analytics. -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

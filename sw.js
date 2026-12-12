@@ -1,6 +1,6 @@
 // RipKit service worker: lets the app open instantly and work offline after the first visit.
 // Bump CACHE_VERSION whenever you want every phone to drop its old copy.
-const CACHE_VERSION = 'ripkit-v7';
+const CACHE_VERSION = 'ripkit-v8';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'bike3d.js', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
