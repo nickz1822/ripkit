@@ -5,11 +5,11 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 // Per-bike proportions (meters-ish). rF/rR = wheel radius, tF/tR = tire thickness.
 const SPECS = {
-  surron:   { wb:1.12, rF:0.285, rR:0.285, tF:0.045, tR:0.055, frame:0xa9c25c, plastic:0x1a1a1a, accent:0xff4d00, fork:0.62, rake:26, seat:'mx',   bat:[0.34,0.22,0.17], motor:0.095, bars:0.78 },
-  talaria:  { wb:1.18, rF:0.30,  rR:0.285, tF:0.05,  tR:0.06,  frame:0x2a2d33, plastic:0x2979ff, accent:0x2979ff, fork:0.66, rake:26, seat:'mx',   bat:[0.36,0.23,0.17], motor:0.10,  bars:0.80, gearbox:true },
-  eridepro: { wb:1.22, rF:0.30,  rR:0.30,  tF:0.05,  tR:0.06,  frame:0x1d1f22, plastic:0x00c853, accent:0x00c853, fork:0.68, rake:27, seat:'mx',   bat:[0.40,0.24,0.18], motor:0.11,  bars:0.82 },
-  super73:  { wb:1.25, rF:0.255, rR:0.255, tF:0.085, tR:0.095, frame:0x1c1c1c, plastic:0x1c1c1c, accent:0xff9100, fork:0.56, rake:30, seat:'banana', bat:[0.50,0.17,0.12], motor:0.10,  bars:0.80, fat:true },
-  '79moto': { wb:1.15, rF:0.30,  rR:0.285, tF:0.045, tR:0.055, frame:0xd9dde2, plastic:0xe6c040, accent:0xe6c040, fork:0.66, rake:26, seat:'mx',   bat:[0.36,0.22,0.17], motor:0.10,  bars:0.80 },
+  surron:   { style:'spar', wb:1.12, rF:0.285, rR:0.285, tF:0.045, tR:0.055, frame:0x9ab852, plastic:0x1a1a1a, accent:0xff4d00, fork:0.62, rake:26, seat:'mx',   bat:[0.34,0.22,0.17], motor:0.095, bars:0.78 },
+  talaria:  { style:'spar', wb:1.18, rF:0.30,  rR:0.285, tF:0.05,  tR:0.06,  frame:0x2a2d33, plastic:0x2979ff, accent:0x2979ff, fork:0.66, rake:26, seat:'mx',   bat:[0.36,0.23,0.17], motor:0.10,  bars:0.80, gearbox:true },
+  eridepro: { style:'spar', shroud:true, wb:1.22, rF:0.30,  rR:0.30,  tF:0.05,  tR:0.06,  frame:0x1d1f22, plastic:0x00c853, accent:0x00c853, fork:0.68, rake:27, seat:'mx',   bat:[0.40,0.24,0.18], motor:0.11,  bars:0.82 },
+  super73:  { style:'cruiser', wb:1.25, rF:0.255, rR:0.255, tF:0.085, tR:0.095, frame:0x1c1c1c, plastic:0x1c1c1c, accent:0xff9100, fork:0.56, rake:30, seat:'banana', bat:[0.50,0.17,0.12], motor:0.10,  bars:0.80, fat:true, barRise:0.1, barBack:0.06, lamp:0.07 },
+  '79moto': { style:'spar', wb:1.15, rF:0.30,  rR:0.285, tF:0.045, tR:0.055, frame:0xd9dde2, plastic:0xe6c040, accent:0xe6c040, fork:0.66, rake:26, seat:'mx',   bat:[0.36,0.22,0.17], motor:0.10,  bars:0.80 },
 };
 
 const GOLD = 0xd4a017, RED = 0xe53935, STEEL = 0x8a9099, BLACK = 0x121212;
@@ -145,7 +145,7 @@ export function buildBike(bikeKey, flags = {}) {
   // Handlebar
   const barM = mat(f('controls') ? accent : 0x2c2c2c, { metalness: 0.7 });
   const barW = S.bars * (f('controls') ? 1.06 : 1);
-  const barTop = [head[0] - 0.04, head[1] + 0.07, 0];
+  const barTop = [head[0] - 0.04 - (S.barBack || 0), head[1] + 0.07 + (S.barRise || 0), 0];
   root.add(beam([head[0], head[1], 0], barTop, 0.018, frameM, 'frame'));
   root.add(beam([barTop[0], barTop[1], -barW / 2], [barTop[0], barTop[1], barW / 2], 0.012, barM, 'controls'));
   for (const z of [-barW / 2, barW / 2]) root.add(beam([barTop[0], barTop[1], z * 0.93], [barTop[0], barTop[1], z * 1.06], 0.017, darkM, 'controls'));
@@ -153,7 +153,7 @@ export function buildBike(bikeKey, flags = {}) {
 
   // Headlight (on the number plate)
   const lightOn = f('lights');
-  const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.04, 20), mat(lightOn ? 0xfff2b0 : 0x333333, { emissive: lightOn ? 0xffe27a : 0x000000, emissiveIntensity: lightOn ? 0.9 : 0 }));
+  const lamp = new THREE.Mesh(new THREE.CylinderGeometry(S.lamp || 0.045, S.lamp || 0.045, 0.04, 20), mat(lightOn ? 0xfff2b0 : 0x333333, { emissive: lightOn ? 0xffe27a : 0x000000, emissiveIntensity: lightOn ? 0.9 : 0 }));
   lamp.rotation.z = Math.PI / 2;
   lamp.position.set(head[0] + 0.09, head[1] + 0.04, 0);
   lamp.userData.comp = 'lights';
@@ -167,44 +167,71 @@ export function buildBike(bikeKey, flags = {}) {
   // battery side plates / cell look
   for (const z of [-1, 1]) root.add(box(bs[0] * 0.96, bs[1] * 0.9, 0.01, mat(0x0c0c0c), [batC[0], batC[1], z * (bs[2] / 2 + 0.003)], 'battery'));
 
-  // Cast cradle plates either side of the battery (with a window), plus a pivot wing
-  {
-    const bx0 = batC[0] - bs[0] / 2, bx1 = batC[0] + bs[0] / 2, by0 = batC[1] - bs[1] / 2, by1 = batC[1] + bs[1] / 2;
-    const pvx = rearX + 0.36, pvy = rearY + 0.08;
-    const outer = new THREE.Shape();
-    outer.moveTo(bx1 + 0.05, by0 - 0.05);
-    outer.lineTo(bx0 - 0.02, by0 - 0.05);
-    outer.lineTo(pvx + 0.04, pvy - 0.04);
-    outer.lineTo(pvx - 0.05, pvy + 0.045);
-    outer.lineTo(bx0 - 0.05, by1 + 0.05);
-    outer.lineTo(bx1 + 0.05, by1 + 0.05);
-    outer.closePath();
-    const hole = new THREE.Path();
-    hole.moveTo(bx0 + 0.012, by0 + 0.012); hole.lineTo(bx1 - 0.012, by0 + 0.012); hole.lineTo(bx1 - 0.012, by1 - 0.012); hole.lineTo(bx0 + 0.012, by1 - 0.012); hole.closePath();
-    outer.holes.push(hole);
-    const geo = new THREE.ExtrudeGeometry(outer, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2 });
-    for (const z of [-1, 1]) {
-      const plateMesh = new THREE.Mesh(geo, frameM);
-      plateMesh.position.z = z > 0 ? bs[2] / 2 + 0.004 : -bs[2] / 2 - 0.034;
-      plateMesh.userData.comp = 'frame';
-      root.add(plateMesh);
+  // ── Frame: each bike gets its own style ───────────────────────────────────
+  const pivot = [rearX + 0.36, rearY + 0.08, 0];
+  const bx0 = batC[0] - bs[0] / 2, bx1 = batC[0] + bs[0] / 2, by0 = batC[1] - bs[1] / 2, by1 = batC[1] + bs[1] / 2;
+  const plateZ = (z, depth) => (z > 0 ? bs[2] / 2 + 0.004 : -bs[2] / 2 - 0.004 - depth);
+  const plateGeo = (shape) => new THREE.ExtrudeGeometry(shape, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2 });
+  const poly = (pts) => { const sh = new THREE.Shape(); pts.forEach((p, i) => (i ? sh.lineTo(p[0], p[1]) : sh.moveTo(p[0], p[1]))); sh.closePath(); return sh; };
+  const holePath = (pts) => { const h = new THREE.Path(); pts.forEach((p, i) => (i ? h.lineTo(p[0], p[1]) : h.moveTo(p[0], p[1]))); h.closePath(); return h; };
+  const addPlates = (shape) => {
+    const geo = plateGeo(shape);
+    for (const z of [-1, 1]) { const mesh = new THREE.Mesh(geo, frameM); mesh.position.z = plateZ(z, 0.03); mesh.userData.comp = 'frame'; root.add(mesh); }
+  };
+  const headBlock = box(0.07, 0.11, 0.24, frameM, [head[0] - 0.02, head[1] - 0.05, 0], 'frame');
+  headBlock.rotation.z = rake;
+  root.add(headBlock);
+
+  if (S.style === 'cruiser') {
+    // Super73: boxy aluminium battery frame, top tube + down tube, rear triangle
+    const m = 0.04;
+    const outer = poly([[bx1 + m, by0 - m], [bx0 - m, by0 - m], [bx0 - m, by1 + m], [bx1 + m, by1 + m]]);
+    outer.holes.push(holePath([[bx0 + 0.012, by0 + 0.012], [bx1 - 0.012, by0 + 0.012], [bx1 - 0.012, by1 - 0.012], [bx0 + 0.012, by1 - 0.012]]));
+    addPlates(outer);
+    for (const z of [-0.06, 0.06]) {
+      root.add(beam([head[0], head[1] - 0.04, z], [bx1 + m, by1, z], 0.02, frameM, 'frame'));          // top tube
+      root.add(beam([head[0] - 0.02, head[1] - 0.14, z], [bx1 + m, by0, z], 0.02, frameM, 'frame'));   // down tube
+      root.add(beam([bx0 - m, by0, z], pivot, 0.018, frameM, 'frame'));                                 // chainstay side
+      root.add(beam([bx0 - m, by1, z], [rearX + 0.1, by1 + 0.08, z * 0.9], 0.016, frameM, 'frame'));   // seat stay
+      root.add(beam([pivot[0] + 0.02, pivot[1] + 0.02, z], [bx0 - m, by1, z], 0.016, frameM, 'frame'));
+    }
+  } else {
+    // Dirt-bike style: cast twin-spar plates with a battery window and a triangular gusset window
+    const m = 0.05;
+    const H1 = [head[0] + 0.03, head[1] + 0.02], H2 = [head[0] - 0.06, head[1] - 0.1];
+    const outer = poly([
+      [bx1 + m, by0 - m], [bx0 - 0.02, by0 - m], [pivot[0] + 0.04, pivot[1] - 0.04], [pivot[0] - 0.05, pivot[1] + 0.045],
+      [bx0 - m, by1 + m], H1, H2,
+    ]);
+    outer.holes.push(holePath([[bx0 + 0.012, by0 + 0.012], [bx1 - 0.012, by0 + 0.012], [bx1 - 0.012, by1 - 0.012], [bx0 + 0.012, by1 - 0.012]]));
+    // triangular window above the battery
+    const Rx = bx0 - m, Ry = by1 + m;
+    const top = (x) => Ry + ((H1[1] - Ry) * (x - Rx)) / (H1[0] - Rx);
+    const xA = bx0 + 0.14, xB = bx1 + 0.02, yb = by1 + 0.035;
+    if (top(xB) - 0.04 > yb + 0.05) outer.holes.push(holePath([[xA, yb], [xB, yb], [xB, top(xB) - 0.04]]));
+    addPlates(outer);
+    for (const z of [-0.06, 0.06]) { // slim subframe rails to the tail
+      root.add(beam([bx0 - m, by1 + m - 0.02, z], [rearX + 0.1, by1 + 0.1, z * 0.9], 0.013, frameM, 'frame'));
+    }
+    if (S.shroud) { // big tank/battery shroud (E Ride Pro)
+      const sh = box(bs[0] * 0.95, 0.1, bs[2] + 0.1, plasticM, [batC[0] + 0.07, by1 + 0.075, 0], 'body');
+      sh.rotation.z = -0.12;
+      root.add(sh);
     }
   }
 
-  // Main frame beams from head down to battery front, and battery rear to pivot
-  const pivot = [rearX + 0.36, rearY + 0.08, 0];
-  for (const z of [-0.07, 0.07]) {
-    root.add(beam([head[0], head[1] - 0.05, z], [batC[0] + bs[0] / 2, batC[1] + bs[1] / 2, z], 0.017, frameM, 'frame'));
-    root.add(beam([head[0] - 0.02, head[1] - 0.12, z], [batC[0] + bs[0] / 2, batC[1] - bs[1] / 2, z], 0.017, frameM, 'frame'));
-    root.add(beam([batC[0] - bs[0] / 2, batC[1] - bs[1] / 2, z], pivot, 0.017, frameM, 'frame'));
-    root.add(beam([batC[0] - bs[0] / 2, batC[1] + bs[1] / 2, z], [rearX + 0.1, batC[1] + bs[1] / 2 + 0.08, z * 0.9], 0.014, frameM, 'frame'));
-    root.add(beam([pivot[0] + 0.02, pivot[1] + 0.02, z], [batC[0] - bs[0] / 2, batC[1] + bs[1] / 2, z], 0.014, frameM, 'frame'));
-  }
-
-  // Swingarm
+  // Swingarm: curved side plates with a cross-brace
   const swingM = mat(S.frame, { metalness: 0.7, roughness: 0.35 });
-  for (const z of [-0.075, 0.075]) root.add(beam([pivot[0], pivot[1], z], [rearX, rearY, z * 1.05], 0.02, swingM, 'frame'));
-  root.add(beam([pivot[0] + 0.08, pivot[1], -0.075], [pivot[0] + 0.08, pivot[1], 0.075], 0.015, swingM, 'frame'));
+  {
+    const mx = (pivot[0] + rearX) / 2, my = (pivot[1] + rearY) / 2;
+    const sw = poly([
+      [pivot[0], pivot[1] - 0.035], [pivot[0] + 0.05, pivot[1] + 0.035], [mx, my + 0.085], [rearX + 0.04, rearY + 0.035],
+      [rearX, rearY - 0.03], [mx - 0.02, my - 0.0],
+    ]);
+    const geo = new THREE.ExtrudeGeometry(sw, { depth: 0.022, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.005, bevelSegments: 2 });
+    for (const z of [-1, 1]) { const mesh = new THREE.Mesh(geo, swingM); mesh.position.z = z > 0 ? 0.062 : -0.084; mesh.userData.comp = 'frame'; root.add(mesh); }
+    root.add(beam([mx + 0.02, my + 0.04, -0.07], [mx + 0.02, my + 0.04, 0.07], 0.016, swingM, 'frame'));
+  }
 
   // Rear shock
   const shockTop = [batC[0] - bs[0] / 2 - 0.02, batC[1] + bs[1] / 2 + 0.02, 0];
@@ -274,6 +301,18 @@ export function buildBike(bikeKey, flags = {}) {
   const rfen = fender(S.rR + 0.03, 0.1, -75, -10, plasticM, 'body');
   rfen.position.set(rearX, rearY, 0);
   root.add(rfen);
+
+  // Pedals (Super73 is an e-bike with a crankset)
+  if (S.style === 'cruiser') {
+    const cx = bx0 + 0.06, cy = by0 - 0.07;
+    const crank = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.2, 16), mat(STEEL, { metalness: 0.8 }));
+    crank.rotation.x = Math.PI / 2; crank.position.set(cx, cy, 0); root.add(crank);
+    for (const z of [-1, 1]) {
+      const end = [cx + z * 0.0 + (z > 0 ? 0.1 : -0.1), cy + (z > 0 ? -0.07 : 0.07), z * 0.13];
+      root.add(beam([cx, cy, z * 0.1], end, 0.01, mat(STEEL, { metalness: 0.8 }), 'frame'));
+      root.add(box(0.1, 0.018, 0.06, darkM, [end[0], end[1], z * 0.15], 'frame'));
+    }
+  }
 
   // Footpegs
   for (const z of [-1, 1]) root.add(beam([pivot[0] + 0.15, pivot[1] - 0.05, z * 0.1], [pivot[0] + 0.15, pivot[1] - 0.05, z * 0.19], 0.012, mat(STEEL), 'frame'));
