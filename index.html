@@ -266,7 +266,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
       <div class="sc-card active" onclick="heroSelect('surron',this)">
         <div class="sc-left">
           <div class="sc-name" style="color:#FF4D00">Sur-Ron</div>
-          <div class="sc-models">Light Bee X / S / Ultra Bee / Storm Bee</div>
+          <div class="sc-models">Light Bee / Ultra Bee / Light Bee 2</div>
         </div>
         <div class="sc-right"><span class="sc-tag">Most Popular</span><span class="sc-arrow">→</span></div>
       </div>
@@ -353,7 +353,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
     <div class="bike-card active" data-bike="surron" onclick="selectBike('surron',this)">
       <div class="bc-num">01</div>
       <div class="bc-name" style="color:#FF4D00">Sur-Ron</div>
-      <div class="bc-models">Light Bee X / S / Ultra Bee / Storm Bee</div>
+      <div class="bc-models">Light Bee / Ultra Bee / Light Bee 2</div>
       <div class="bc-desc">The most popular electric dirt bike in the world. Massive aftermarket, huge community, unstoppable modding potential.</div>
       <div class="bc-tag">Most Popular</div>
       <span class="bc-count" id="cnt-surron"></span>
@@ -470,7 +470,7 @@ const BIKES = {
   surron: {
     label: 'Sur-Ron',
     color: '#FF4D00',
-    models: ['Light Bee X / S', 'Ultra Bee', 'Storm Bee'],
+    models: ['Light Bee', 'Ultra Bee', 'Light Bee 2'],
   },
   talaria: {
     label: 'Talaria',
@@ -499,40 +499,40 @@ const PARTS = {
 
   // ─── SUR-RON ───────────────────────────────────────────────────────────────
   surron: [
-    // Light Bee X / S
-    { id:'sr1',  model:'Light Bee X / S', cat:'Power / Drivetrain', name:'420 Chain Upgrade Kit', brand:'Generic', level:'beginner', desc:'Standard pitch chain upgrade for Light Bee. Stronger than stock, easy swap.', price:28, badge:'', link:'#' },
-    { id:'sr2',  model:'Light Bee X / S', cat:'Power / Drivetrain', name:'428 Chain Conversion Kit', brand:'Generic', level:'beginner', desc:'Step up to 428 pitch for more torque transfer. Popular first mod.', price:35, badge:'', link:'#' },
-    { id:'sr3',  model:'Light Bee X / S', cat:'Power / Drivetrain', name:'520 Chain Heavy Duty Kit', brand:'RK Chains', level:'advanced', desc:'Full 520 conversion for high-power builds. Requires sprocket changes.', price:65, badge:'hot', link:'#' },
-    { id:'sr4',  model:'Light Bee X / S', cat:'Power / Drivetrain', name:'Rear Sprocket – 38T Aluminum', brand:'Talon', level:'beginner', desc:'Lightweight anodized aluminum rear sprocket. Drop-in replacement.', price:45, badge:'', link:'#' },
-    { id:'sr5',  model:'Light Bee X / S', cat:'Power / Drivetrain', name:'Front Sprocket – 14T Steel', brand:'Generic', level:'beginner', desc:'Steel front sprocket. More top speed, less torque.', price:18, badge:'', link:'#' },
-    { id:'sr6',  model:'Light Bee X / S', cat:'Power / Drivetrain', name:'BAC4000 Controller', brand:'Adaptto/BAC', level:'advanced', desc:'High-performance programmable controller. Unlock serious power gains.', price:380, badge:'hot', link:'#' },
-    { id:'sr7',  model:'Light Bee X / S', cat:'Power / Drivetrain', name:'KO Motor Controller', brand:'KO Proline', level:'advanced', desc:'Plug-and-play performance controller tuned for Light Bee platform.', price:290, badge:'', link:'#' },
-    { id:'sr8',  model:'Light Bee X / S', cat:'Power / Drivetrain', name:'EBMX Controller Tune', brand:'EBMX', level:'advanced', desc:'Custom flash tune for stock controller. Noticeable power gain, no hardware swap.', price:150, badge:'', link:'#' },
-    { id:'sr9',  model:'Light Bee X / S', cat:'Power / Drivetrain', name:'Sotion Motor Upgrade', brand:'Sotion', level:'advanced', desc:'Drop-in motor replacement with significantly higher peak power.', price:420, badge:'top', link:'#' },
-    { id:'sr10', model:'Light Bee X / S', cat:'Power / Drivetrain', name:'60V → 72V Battery Upgrade', brand:'3rd Party', level:'advanced', desc:'Increase system voltage to 72V for more speed and power. Verify controller compatibility.', price:650, badge:'hot', link:'#' },
-    { id:'sr11', model:'Light Bee X / S', cat:'Wheels', name:'17" Supermoto Wheel Set', brand:'Generic', level:'advanced', desc:'17" front and rear supermoto wheels. Full street tire compatibility.', price:280, badge:'', link:'#' },
-    { id:'sr12', model:'Light Bee X / S', cat:'Wheels', name:'19" Dirt Wheel Upgrade', brand:'Excel Rims', level:'advanced', desc:'Larger 19" rear wheel for more trail confidence.', price:310, badge:'', link:'#' },
-    { id:'sr13', model:'Light Bee X / S', cat:'Wheels', name:'16" Flat Track Wheel Kit', brand:'Generic', level:'beginner', desc:'16" wheel conversion for flat track and indoor riding.', price:220, badge:'', link:'#' },
-    { id:'sr14', model:'Light Bee X / S', cat:'Brakes', name:'Magura MT5 Brake Set', brand:'Magura', level:'beginner', desc:'Premium MTB hydraulic brakes. Direct mount, huge stopping power upgrade.', price:180, badge:'top', link:'#' },
-    { id:'sr15', model:'Light Bee X / S', cat:'Brakes', name:'Hayes Dominion A4 Brakes', brand:'Hayes', level:'beginner', desc:'4-piston MTB hydraulic brakes. Excellent modulation and power.', price:160, badge:'', link:'#' },
-    { id:'sr16', model:'Light Bee X / S', cat:'Brakes', name:'203mm Rotor Upgrade (Front)', brand:'Galfer', level:'beginner', desc:'Upsize to 203mm rotor for better heat dissipation and braking power.', price:45, badge:'', link:'#' },
-    { id:'sr17', model:'Light Bee X / S', cat:'Brakes', name:'250mm Rotor Kit + Adapter', brand:'Galfer', level:'advanced', desc:'Max rotor size upgrade. Requires caliper adapter. Monster stopping power.', price:95, badge:'hot', link:'#' },
-    { id:'sr18', model:'Light Bee X / S', cat:'Suspension', name:'Fastace Fork Upgrade', brand:'Fastace', level:'advanced', desc:'Direct replacement fork with better damping and travel than stock.', price:320, badge:'', link:'#' },
-    { id:'sr19', model:'Light Bee X / S', cat:'Suspension', name:'Fox 40 Fork Conversion', brand:'Fox', level:'advanced', desc:'Premium downhill fork swap. Requires triple clamp adapter kit.', price:890, badge:'top', link:'#' },
-    { id:'sr20', model:'Light Bee X / S', cat:'Suspension', name:'RockShox Boxxer Fork', brand:'RockShox', level:'advanced', desc:'High-end DH fork compatible with Light Bee with adapter kit.', price:750, badge:'', link:'#' },
-    { id:'sr21', model:'Light Bee X / S', cat:'Suspension', name:'DNM Rear Shock Upgrade', brand:'DNM', level:'beginner', desc:'Adjustable rear shock with better valving than OEM. Easy bolt-on.', price:140, badge:'', link:'#' },
-    { id:'sr22', model:'Light Bee X / S', cat:'Suspension', name:'EXT Storia Rear Shock', brand:'EXT', level:'advanced', desc:'Premium Italian rear shock. Full adjustment, rebuildable, long service life.', price:420, badge:'top', link:'#' },
-    { id:'sr23', model:'Light Bee X / S', cat:'Controls', name:'Renthal Fatbar 31.8mm', brand:'Renthal', level:'beginner', desc:'31.8mm fatbar handlebars. Direct fit, wide range of rises available.', price:75, badge:'', link:'#' },
-    { id:'sr24', model:'Light Bee X / S', cat:'Controls', name:'ODI Lock-On Grips', brand:'ODI', level:'beginner', desc:'Lock-on grips, no glue needed. Much better than stock rubber.', price:28, badge:'', link:'#' },
-    { id:'sr25', model:'Light Bee X / S', cat:'Controls', name:'Half Twist Throttle Upgrade', brand:'Generic', level:'beginner', desc:'Smooth half-twist throttle replacement. Reduces hand fatigue.', price:22, badge:'', link:'#' },
-    { id:'sr26', model:'Light Bee X / S', cat:'Controls', name:'Color Display Dash', brand:'Generic', level:'beginner', desc:'Full color LCD dashboard replacement. Shows speed, battery, mode.', price:55, badge:'new', link:'#' },
-    { id:'sr27', model:'Light Bee X / S', cat:'Frame / Body', name:'Polisport Plastic Kit', brand:'Polisport', level:'beginner', desc:'Complete plastics set. Multiple colors available. Better fit than OEM.', price:120, badge:'', link:'#' },
-    { id:'sr28', model:'Light Bee X / S', cat:'Frame / Body', name:'Seat Concepts Seat', brand:'Seat Concepts', level:'beginner', desc:'Wider, softer seat foam and gripper cover. Major comfort upgrade.', price:95, badge:'', link:'#' },
-    { id:'sr29', model:'Light Bee X / S', cat:'Frame / Body', name:'Subframe Replacement Kit', brand:'Generic', level:'advanced', desc:'Aftermarket subframe with better geometry and crash protection.', price:180, badge:'', link:'#' },
-    { id:'sr30', model:'Light Bee X / S', cat:'Extras', name:'IMS Foot Pegs', brand:'IMS', level:'beginner', desc:'Wide platform foot pegs with aggressive grip. Much better than stock.', price:65, badge:'', link:'#' },
-    { id:'sr31', model:'Light Bee X / S', cat:'Extras', name:'Skid Plate / Bash Guard', brand:'Generic', level:'beginner', desc:'Aluminum belly skid plate. Protects the battery and frame bottom.', price:48, badge:'', link:'#' },
-    { id:'sr32', model:'Light Bee X / S', cat:'Extras', name:'Chain Guide + Bash Guard', brand:'Moto-Master', level:'beginner', desc:'Keeps your chain on in rough terrain. Bolts to swingarm.', price:38, badge:'', link:'#' },
-    { id:'sr33', model:'Light Bee X / S', cat:'Extras', name:'Full Hardware Kit', brand:'Generic', level:'beginner', desc:'Complete stainless steel bolt kit. Replace all the cheap OEM fasteners.', price:42, badge:'', link:'#' },
+    // Light Bee
+    { id:'sr1',  model:'Light Bee', cat:'Power / Drivetrain', name:'420 Chain Upgrade Kit', brand:'Generic', level:'beginner', desc:'Standard pitch chain upgrade for Light Bee. Stronger than stock, easy swap.', price:28, badge:'', link:'#' },
+    { id:'sr2',  model:'Light Bee', cat:'Power / Drivetrain', name:'428 Chain Conversion Kit', brand:'Generic', level:'beginner', desc:'Step up to 428 pitch for more torque transfer. Popular first mod.', price:35, badge:'', link:'#' },
+    { id:'sr3',  model:'Light Bee', cat:'Power / Drivetrain', name:'520 Chain Heavy Duty Kit', brand:'RK Chains', level:'advanced', desc:'Full 520 conversion for high-power builds. Requires sprocket changes.', price:65, badge:'hot', link:'#' },
+    { id:'sr4',  model:'Light Bee', cat:'Power / Drivetrain', name:'Rear Sprocket – 38T Aluminum', brand:'Talon', level:'beginner', desc:'Lightweight anodized aluminum rear sprocket. Drop-in replacement.', price:45, badge:'', link:'#' },
+    { id:'sr5',  model:'Light Bee', cat:'Power / Drivetrain', name:'Front Sprocket – 14T Steel', brand:'Generic', level:'beginner', desc:'Steel front sprocket. More top speed, less torque.', price:18, badge:'', link:'#' },
+    { id:'sr6',  model:'Light Bee', cat:'Power / Drivetrain', name:'BAC4000 Controller', brand:'Adaptto/BAC', level:'advanced', desc:'High-performance programmable controller. Unlock serious power gains.', price:380, badge:'hot', link:'#' },
+    { id:'sr7',  model:'Light Bee', cat:'Power / Drivetrain', name:'KO Motor Controller', brand:'KO Proline', level:'advanced', desc:'Plug-and-play performance controller tuned for Light Bee platform.', price:290, badge:'', link:'#' },
+    { id:'sr8',  model:'Light Bee', cat:'Power / Drivetrain', name:'EBMX Controller Tune', brand:'EBMX', level:'advanced', desc:'Custom flash tune for stock controller. Noticeable power gain, no hardware swap.', price:150, badge:'', link:'#' },
+    { id:'sr9',  model:'Light Bee', cat:'Power / Drivetrain', name:'Sotion Motor Upgrade', brand:'Sotion', level:'advanced', desc:'Drop-in motor replacement with significantly higher peak power.', price:420, badge:'top', link:'#' },
+    { id:'sr10', model:'Light Bee', cat:'Power / Drivetrain', name:'60V → 72V Battery Upgrade', brand:'3rd Party', level:'advanced', desc:'Increase system voltage to 72V for more speed and power. Verify controller compatibility.', price:650, badge:'hot', link:'#' },
+    { id:'sr11', model:'Light Bee', cat:'Wheels', name:'17" Supermoto Wheel Set', brand:'Generic', level:'advanced', desc:'17" front and rear supermoto wheels. Full street tire compatibility.', price:280, badge:'', link:'#' },
+    { id:'sr12', model:'Light Bee', cat:'Wheels', name:'19" Dirt Wheel Upgrade', brand:'Excel Rims', level:'advanced', desc:'Larger 19" rear wheel for more trail confidence.', price:310, badge:'', link:'#' },
+    { id:'sr13', model:'Light Bee', cat:'Wheels', name:'16" Flat Track Wheel Kit', brand:'Generic', level:'beginner', desc:'16" wheel conversion for flat track and indoor riding.', price:220, badge:'', link:'#' },
+    { id:'sr14', model:'Light Bee', cat:'Brakes', name:'Magura MT5 Brake Set', brand:'Magura', level:'beginner', desc:'Premium MTB hydraulic brakes. Direct mount, huge stopping power upgrade.', price:180, badge:'top', link:'#' },
+    { id:'sr15', model:'Light Bee', cat:'Brakes', name:'Hayes Dominion A4 Brakes', brand:'Hayes', level:'beginner', desc:'4-piston MTB hydraulic brakes. Excellent modulation and power.', price:160, badge:'', link:'#' },
+    { id:'sr16', model:'Light Bee', cat:'Brakes', name:'203mm Rotor Upgrade (Front)', brand:'Galfer', level:'beginner', desc:'Upsize to 203mm rotor for better heat dissipation and braking power.', price:45, badge:'', link:'#' },
+    { id:'sr17', model:'Light Bee', cat:'Brakes', name:'250mm Rotor Kit + Adapter', brand:'Galfer', level:'advanced', desc:'Max rotor size upgrade. Requires caliper adapter. Monster stopping power.', price:95, badge:'hot', link:'#' },
+    { id:'sr18', model:'Light Bee', cat:'Suspension', name:'Fastace Fork Upgrade', brand:'Fastace', level:'advanced', desc:'Direct replacement fork with better damping and travel than stock.', price:320, badge:'', link:'#' },
+    { id:'sr19', model:'Light Bee', cat:'Suspension', name:'Fox 40 Fork Conversion', brand:'Fox', level:'advanced', desc:'Premium downhill fork swap. Requires triple clamp adapter kit.', price:890, badge:'top', link:'#' },
+    { id:'sr20', model:'Light Bee', cat:'Suspension', name:'RockShox Boxxer Fork', brand:'RockShox', level:'advanced', desc:'High-end DH fork compatible with Light Bee with adapter kit.', price:750, badge:'', link:'#' },
+    { id:'sr21', model:'Light Bee', cat:'Suspension', name:'DNM Rear Shock Upgrade', brand:'DNM', level:'beginner', desc:'Adjustable rear shock with better valving than OEM. Easy bolt-on.', price:140, badge:'', link:'#' },
+    { id:'sr22', model:'Light Bee', cat:'Suspension', name:'EXT Storia Rear Shock', brand:'EXT', level:'advanced', desc:'Premium Italian rear shock. Full adjustment, rebuildable, long service life.', price:420, badge:'top', link:'#' },
+    { id:'sr23', model:'Light Bee', cat:'Controls', name:'Renthal Fatbar 31.8mm', brand:'Renthal', level:'beginner', desc:'31.8mm fatbar handlebars. Direct fit, wide range of rises available.', price:75, badge:'', link:'#' },
+    { id:'sr24', model:'Light Bee', cat:'Controls', name:'ODI Lock-On Grips', brand:'ODI', level:'beginner', desc:'Lock-on grips, no glue needed. Much better than stock rubber.', price:28, badge:'', link:'#' },
+    { id:'sr25', model:'Light Bee', cat:'Controls', name:'Half Twist Throttle Upgrade', brand:'Generic', level:'beginner', desc:'Smooth half-twist throttle replacement. Reduces hand fatigue.', price:22, badge:'', link:'#' },
+    { id:'sr26', model:'Light Bee', cat:'Controls', name:'Color Display Dash', brand:'Generic', level:'beginner', desc:'Full color LCD dashboard replacement. Shows speed, battery, mode.', price:55, badge:'new', link:'#' },
+    { id:'sr27', model:'Light Bee', cat:'Frame / Body', name:'Polisport Plastic Kit', brand:'Polisport', level:'beginner', desc:'Complete plastics set. Multiple colors available. Better fit than OEM.', price:120, badge:'', link:'#' },
+    { id:'sr28', model:'Light Bee', cat:'Frame / Body', name:'Seat Concepts Seat', brand:'Seat Concepts', level:'beginner', desc:'Wider, softer seat foam and gripper cover. Major comfort upgrade.', price:95, badge:'', link:'#' },
+    { id:'sr29', model:'Light Bee', cat:'Frame / Body', name:'Subframe Replacement Kit', brand:'Generic', level:'advanced', desc:'Aftermarket subframe with better geometry and crash protection.', price:180, badge:'', link:'#' },
+    { id:'sr30', model:'Light Bee', cat:'Extras', name:'IMS Foot Pegs', brand:'IMS', level:'beginner', desc:'Wide platform foot pegs with aggressive grip. Much better than stock.', price:65, badge:'', link:'#' },
+    { id:'sr31', model:'Light Bee', cat:'Extras', name:'Skid Plate / Bash Guard', brand:'Generic', level:'beginner', desc:'Aluminum belly skid plate. Protects the battery and frame bottom.', price:48, badge:'', link:'#' },
+    { id:'sr32', model:'Light Bee', cat:'Extras', name:'Chain Guide + Bash Guard', brand:'Moto-Master', level:'beginner', desc:'Keeps your chain on in rough terrain. Bolts to swingarm.', price:38, badge:'', link:'#' },
+    { id:'sr33', model:'Light Bee', cat:'Extras', name:'Full Hardware Kit', brand:'Generic', level:'beginner', desc:'Complete stainless steel bolt kit. Replace all the cheap OEM fasteners.', price:42, badge:'', link:'#' },
 
     // Ultra Bee
     { id:'sr34', model:'Ultra Bee', cat:'Power / Drivetrain', name:'Controller Tune (Ultra Bee)', brand:'EBMX', level:'advanced', desc:'Performance tune for Ultra Bee controller. Unlocks hidden power modes.', price:180, badge:'hot', link:'#' },
@@ -543,11 +543,8 @@ const PARTS = {
     { id:'sr39', model:'Ultra Bee', cat:'Controls', name:'28.6mm Fat Bar Set', brand:'Renthal', level:'beginner', desc:'Motorcycle standard 28.6mm bars. Wide range of bends available.', price:80, badge:'', link:'#' },
     { id:'sr40', model:'Ultra Bee', cat:'Controls', name:'ECU Tune (Ultra Bee)', brand:'KO Proline', level:'advanced', desc:'ECU remapping for Ultra Bee. Power and regen adjustment.', price:220, badge:'', link:'#' },
 
-    // Storm Bee
-    { id:'sr41', model:'Storm Bee', cat:'Wheels', name:'MX Wheel Set (Storm Bee)', brand:'Excel', level:'advanced', desc:'Motocross-standard wheels for Storm Bee platform.', price:420, badge:'', link:'#' },
-    { id:'sr42', model:'Storm Bee', cat:'Brakes', name:'MX Brake Upgrade (Storm Bee)', brand:'Galfer', level:'beginner', desc:'Motocross-grade brake rotors and pads. OEM-spec replacements and upgrades.', price:160, badge:'', link:'#' },
-    { id:'sr43', model:'Storm Bee', cat:'Suspension', name:'MX Suspension Tune Kit', brand:'KYB', level:'advanced', desc:'Re-valve and spring rate kit for Storm Bee forks and shock.', price:350, badge:'', link:'#' },
-    { id:'sr44', model:'Storm Bee', cat:'Extras', name:'MX Foot Pegs (Storm Bee)', brand:'IMS', level:'beginner', desc:'Wide-platform MX foot pegs. Direct bolt-on for Storm Bee.', price:70, badge:'', link:'#' },
+    // Light Bee 2 (new platform: 78.54V 45Ah, belt primary + 520 chain, 70/100-19 front / 3.00-18 rear)
+    { id:'sr41', model:'Light Bee 2', cat:'Wheels', name:'Heavy Duty 2.75/3.00-19 Inner Tube', brand:'Rippin Moto', level:'beginner', desc:'Heavy-duty tube sized for the Light Bee 2 front 70/100-19 tire. Cheap insurance against pinch flats.', price:15, badge:'', link:'https://revrides.com/products/rippin-moto-2-75-3-00-19-70-100-19-heavy-duty-motorcycle-e-moto-inner-tube-for-surron-talaria' },
   ],
 
   // ─── TALARIA ──────────────────────────────────────────────────────────────
