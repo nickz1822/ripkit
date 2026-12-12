@@ -662,7 +662,7 @@ const PARTS = {
 
 // ─── STATE ────────────────────────────────────────────────────────────────────
 let activeBike = 'surron';
-let activeModel = 'all';
+let activeModel = BIKES[activeBike].models[0]; // every variant gets its own tab; no combined view
 // A part's `model` can be a single string or an array of models it fits.
 const fitsModel = (p, m) => Array.isArray(p.model) ? p.model.includes(m) : p.model === m;
 let activeCat = 'All';
@@ -684,10 +684,10 @@ window.addEventListener('DOMContentLoaded', () => {
 function selectBike(bikeKey, cardEl) {
   if (activeBike === bikeKey) return;
   activeBike = bikeKey;
-  activeModel = 'all';
+  activeModel = BIKES[bikeKey].models[0];
   activeCat = 'All';
   budgetMax = 2500;
-  document.getElementById('budgetSlider').value = 2000;
+  document.getElementById('budgetSlider').value = 2500;
 
   // Update bike card active states
   document.querySelectorAll('.bike-card').forEach(c => c.classList.remove('active'));
@@ -723,10 +723,10 @@ function heroSelect(bikeKey, scCard) {
   });
 
   activeBike = bikeKey;
-  activeModel = 'all';
+  activeModel = BIKES[bikeKey].models[0];
   activeCat = 'All';
   budgetMax = 2500;
-  document.getElementById('budgetSlider').value = 2000;
+  document.getElementById('budgetSlider').value = 2500;
 
   const bike = BIKES[bikeKey];
   const labelEl = document.getElementById('bikeLabel');
@@ -746,7 +746,7 @@ function renderModelTabs() {
   const models = BIKES[activeBike].models;
   const allParts = PARTS[activeBike] || [];
 
-  let html = `<button class="model-tab ${activeModel==='all'?'active':''}" onclick="setModel('all')">All Models (${allParts.length})</button>`;
+  let html = '';
   models.forEach(m => {
     const count = allParts.filter(p => fitsModel(p, m)).length;
     html += `<button class="model-tab ${activeModel===m?'active':''}" onclick="setModel('${m.replace(/'/g,"\\'")}')"> ${m} (${count})</button>`;
@@ -796,7 +796,7 @@ function setCat(cat) {
 // ─── PARTS GRID ───────────────────────────────────────────────────────────────
 function filteredByModelAndBudget() {
   let parts = PARTS[activeBike] || [];
-  if (activeModel !== 'all') parts = parts.filter(p => fitsModel(p, activeModel));
+  parts = parts.filter(p => fitsModel(p, activeModel));
   return parts.filter(p => p.price <= budgetMax);
 }
 
@@ -849,7 +849,7 @@ function onBudget(val) {
 }
 function resetBudget() {
   budgetMax = 2500;
-  document.getElementById('budgetSlider').value = 2000;
+  document.getElementById('budgetSlider').value = 2500;
   document.getElementById('budgetVal').textContent = '$2000';
   renderSidebar();
   renderParts();
