@@ -162,6 +162,16 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
 .part-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto}
 .part-price{font-size:20px;font-weight:900}
 .part-price-sub{font-size:11px;color:var(--muted);font-family:sans-serif}
+.part-price-sub.ok{color:#4caf50}
+.part-note{font-size:11px;color:#ffb74d;font-family:sans-serif;margin:8px 0 0;line-height:1.4}
+.part-safety{font-size:11px;color:#ff8a65;font-family:sans-serif;margin:6px 0 0;line-height:1.4}
+.verified-toggle{margin-left:auto;font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.verified-toggle input{accent-color:var(--orange)}
+.page{max-width:760px;margin:0 auto;padding:40px 24px 80px;font-family:sans-serif;line-height:1.7;color:#cfcfcf}
+.page h1{font-family:var(--font);font-size:40px;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:8px}
+.page h2{font-family:var(--font);font-size:18px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin:32px 0 8px}
+.page p{margin-bottom:12px}
+.page a{color:var(--orange)}
 .part-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .shop-link{font-size:10px;letter-spacing:1px;color:var(--muted);text-decoration:none;padding:5px 8px;border:1px solid var(--border);transition:all .2s;font-family:var(--font);white-space:nowrap}
 .shop-link:hover{border-color:var(--orange);color:var(--orange)}
@@ -227,7 +237,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
 .nav-tab .build-count{background:var(--orange);color:#fff}
 .view{display:none}
 .view.active{display:block}
-#view-parts,#view-build{padding-top:56px}
+#view-parts,#view-build,#view-about{padding-top:56px}
 .to-build,.to-parts{background:none;border:1px solid var(--orange);color:var(--orange);font-family:var(--font);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;padding:9px 16px;cursor:pointer;transition:all .2s}
 .to-build:hover,.to-parts:hover{background:var(--orange);color:#fff}
 .to-parts{width:100%;margin-top:10px}
@@ -469,6 +479,7 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
     <span class="budget-val" id="budgetVal">$2500</span>
     <input type="range" class="budget-slider" id="budgetSlider" min="20" max="2500" value="2500" oninput="onBudget(this.value)">
     <button class="budget-reset" onclick="resetBudget()">Reset</button>
+    <label class="verified-toggle"><input type="checkbox" id="verifiedOnly" onchange="toggleVerified(this.checked)"> Price-checked only</label>
   </div>
   <div class="two-panel">
     <div class="cat-sidebar" id="catSidebar"></div>
@@ -525,18 +536,40 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
 </div>
 </div><!-- /view-build -->
 
+<!-- ABOUT VIEW -->
+<div class="view" id="view-about">
+<div class="page">
+  <h1>About RipKit</h1>
+  <p>RipKit is a free parts finder for electric dirt bikes. Pick your bike and variant, browse upgrades by category, build a parts list, and share it with a link. It was started by a dad and his son who are into electric bikes and modding them.</p>
+
+  <h2>How we price parts</h2>
+  <p>Parts marked <strong style="color:#4caf50">✓ Price checked</strong> were looked up on the seller's own page on the date shown. Everything else is an estimate and may be out of date, so always confirm the price, stock and fitment with the seller before you buy. We note it when a part was sold out, made to order, or needs extra pieces (like a charger).</p>
+  <p>Brakes, suspension, batteries and controllers are safety parts. Check that the exact model fits your bike and follow the maker's install instructions. If you are not sure, ask the seller or a good shop.</p>
+
+  <h2>Affiliate disclosure</h2>
+  <p>Some links on RipKit are or may become affiliate links, which means RipKit may earn a small commission if you buy, at no extra cost to you. That never changes the price you pay.</p>
+
+  <h2>Privacy</h2>
+  <p>RipKit has no accounts and doesn't collect your personal information. Your build is saved on your own device. The email button only opens your own mail app with your list filled in. Share links contain just your bike and the parts you picked. When you click a link to a seller, that seller's own privacy policy applies.</p>
+
+  <h2>Not affiliated</h2>
+  <p>RipKit is an independent site. Sur-Ron, Talaria, E Ride Pro, Super 73, 79Bike and the part brands listed are trademarks of their owners and are used only to say what a part fits. The 3D bike is a simplified illustration, not an official model.</p>
+
+  <p style="margin-top:28px"><button class="to-parts" style="width:auto" onclick="showView('parts')">Browse parts →</button></p>
+</div>
+</div><!-- /view-about -->
+
 <!-- FOOTER -->
 <footer class="site-footer">
   <div>
     <div class="footer-logo">RIP<span>KIT</span></div>
     <div class="footer-text">The electric dirt bike parts platform. Free always.</div>
-    <div class="footer-text" id="affDisclosure" style="display:none;margin-top:8px;max-width:520px">As an Amazon Associate, RipKit earns from qualifying purchases. Some links are affiliate links — they cost you nothing extra.</div>
+    <div class="footer-text" id="affDisclosure" style="margin-top:8px;max-width:560px">Some links may be affiliate links; RipKit may earn a commission at no cost to you. Prices are estimates unless marked checked. Confirm fitment with the seller.</div>
   </div>
   <div class="footer-links">
-    <a class="footer-link" href="#" onclick="return false;">About</a>
-    <a class="footer-link" href="#" onclick="return false;">Submit a Part</a>
-    <a class="footer-link" href="#" onclick="return false;">Community</a>
-    <a class="footer-link" href="#" onclick="return false;">Contact</a>
+    <a class="footer-link" href="#about" onclick="showView('about');return false;">About &amp; Disclosure</a>
+    <a class="footer-link js-contact" href="#" style="display:none">Submit a Part</a>
+    <a class="footer-link js-contact" href="#" style="display:none">Contact</a>
   </div>
 </footer>
 
@@ -548,6 +581,8 @@ body{background:#0d0d0d;color:#fff;font-family:var(--font);overflow-x:hidden}
 // Paste your Amazon Associates tracking ID here (looks like 'yourname-20').
 // Leave it blank until Amazon approves the account — links still work without it.
 const AFFILIATE = { amazonTag: '' };
+// Put an email address here (for example 'hello@yourdomain.com') to turn on the footer Contact and Submit-a-Part links.
+const CONTACT_EMAIL = '';
 
 function amazonSearchUrl(q) {
   let url = 'https://www.amazon.com/s?k=' + encodeURIComponent(q);
@@ -598,16 +633,16 @@ const PARTS = {
 
   // ─── SUR-RON ───────────────────────────────────────────────────────────────
   surron: [
-    { id:'sr42', model:['Light Bee', 'Light Bee 2'], cat:'Power / Drivetrain', name:'Torp TC1000 Controller', brand:'Torp', level:'advanced', desc:'Up to 50 kW peak. Runs 60–80V (22S) batteries and the biggest power jump you can buy for the Light Bee. Sale price listed; regular is ~$1,325. Needs a matching aftermarket battery to use the full power.', price:1126, badge:'top', link:'https://chargedcycleworks.com/search?q=torp+tc1000+light+bee' },
-    { id:'sr43', model:['Light Bee', 'Light Bee 2'], cat:'Power / Drivetrain', name:'Nucular P24F Controller (27 kW)', brand:'Nucular', level:'advanced', desc:'Plug & Ride kit with onboard computer. ~27 kW max; adds about 2 kW on the stock battery and a lot more with a 72V pack. Cheaper step up than Torp.', price:850, badge:'', link:'https://reach.dog/shop/hi-power-cycles/products/nucular-controller-p24f-sur-ron-light-bee-segway-x260-upgrade-27kw-max-power' },
-    { id:'sr44', model:['Light Bee', 'Ultra Bee'], cat:'Power / Drivetrain', name:'Ventus V9600 Controller', brand:'Ventus', level:'advanced', desc:'44 kW peak. Listed as fitting Light Bee and Ultra Bee. Pair with a 72V+ battery.', price:825, badge:'', link:'https://chargedcycleworks.com/search?q=ventus+v9600' },
-    { id:'sr45', model:['Light Bee', 'Light Bee 2'], cat:'Power / Drivetrain', name:'EBMX XLB-60 CORE Motor Kit', brand:'EBMX', level:'advanced', desc:'Air-cooled upgrade motor rated ~41 kW peak under load testing (90V, 1100 phase amps). Pick the right harness for your bike and controller.', price:1000, badge:'', link:'https://chargedcycleworks.com/products/ebmx-xlb-60-core-motor-kit' },
-    { id:'sr46', model:['Light Bee', 'Light Bee 2'], cat:'Power / Drivetrain', name:'EBMX XLB-60 RACE Motor Kit', brand:'EBMX', level:'advanced', desc:'Race version of the XLB-60. Real-world tests 32–34 kW on a 72V pack, 36–38 kW on an 81V pack. Harness and mount sold separately.', price:1249, badge:'', link:'https://chargedcycleworks.com/products/ebmx-xlb-60-race-motor-for-e-ride-pro' },
-    { id:'sr47', model:'Light Bee', cat:'Power / Drivetrain', name:'VTB EVO Plus 72V 50Ah Battery', brand:'VTB', level:'advanced', desc:'72V 50Ah (3.6 kWh) battery for the Light Bee. Needs an aftermarket controller and a 72V charger. Regular price ~$2,749; $2,499 when I checked.', price:2499, badge:'hot', link:'https://vtbbatteries.com' },
-    { id:'sr48', model:'Light Bee', cat:'Power / Drivetrain', name:'NAB 72V 42Ah Street Pack', brand:'NAB', level:'advanced', desc:'72V 42Ah battery pack from Charged Cycle Works. Needs aftermarket controller and charger.', price:2314, badge:'', link:'https://chargedcycleworks.com/search?q=NAB+72v+42ah' },
-    { id:'sr49', model:'Light Bee', cat:'Power / Drivetrain', name:'NAB 72V 45Ah Quantum 70kW+ Pack', brand:'NAB', level:'advanced', desc:'Race-grade 72V 45Ah pack rated for 70 kW+ bursts. Controller and charger needed.', price:2899, badge:'', link:'https://chargedcycleworks.com/search?q=NAB+72v+45ah+quantum' },
-    { id:'sr50', model:'Ultra Bee', cat:'Power / Drivetrain', name:'eWatt 80V 76Ah Battery Bundle', brand:'eWatt', level:'advanced', desc:'6,080 Wh, 48 kW peak / 24 kW continuous. Bundle includes lid and charger. Works with the OEM controller but an X-9000 is recommended.', price:3800, badge:'hot', link:'https://chargedcycleworks.com/search?q=ewatt+ultra+bee' },
-    { id:'sr51', model:'Ultra Bee', cat:'Power / Drivetrain', name:'EBMX X9000 V3 Plug-N-Play Kit (Ultra Bee)', brand:'EBMX', level:'advanced', desc:'Controller with harness, mount, SW102T display, Bluetooth module and thumb throttle. Real power unlock for the Ultra Bee.', price:1346, badge:'top', link:'https://gritshift.com/search?q=ebmx+ultra+bee+x9000' },
+    { id:'sr42', model:['Light Bee', 'Light Bee 2'], cat:'Power / Drivetrain', name:'Torp TC1000 Controller', brand:'Torp', level:'advanced', desc:'Up to 50 kW peak. Runs 60–80V (22S) batteries and the biggest power jump you can buy for the Light Bee. Sale price listed; regular is ~$1,325. Needs a matching aftermarket battery to use the full power.', price:1126, badge:'top', checked:'Dec 2026', note:'Sale price; regular is about $1,325.', link:'https://chargedcycleworks.com/search?q=torp+tc1000+light+bee' },
+    { id:'sr43', model:['Light Bee', 'Light Bee 2'], cat:'Power / Drivetrain', name:'Nucular P24F Controller (27 kW)', brand:'Nucular', level:'advanced', desc:'Plug & Ride kit with onboard computer. ~27 kW max; adds about 2 kW on the stock battery and a lot more with a 72V pack. Cheaper step up than Torp.', price:850, badge:'', checked:'Dec 2026', link:'https://reach.dog/shop/hi-power-cycles/products/nucular-controller-p24f-sur-ron-light-bee-segway-x260-upgrade-27kw-max-power' },
+    { id:'sr44', model:['Light Bee', 'Ultra Bee'], cat:'Power / Drivetrain', name:'Ventus V9600 Controller', brand:'Ventus', level:'advanced', desc:'44 kW peak. Listed as fitting Light Bee and Ultra Bee. Pair with a 72V+ battery.', price:825, badge:'', checked:'Dec 2026', link:'https://chargedcycleworks.com/search?q=ventus+v9600' },
+    { id:'sr45', model:['Light Bee', 'Light Bee 2'], cat:'Power / Drivetrain', name:'EBMX XLB-60 CORE Motor Kit', brand:'EBMX', level:'advanced', desc:'Air-cooled upgrade motor rated ~41 kW peak under load testing (90V, 1100 phase amps). Pick the right harness for your bike and controller.', price:1000, badge:'', checked:'Dec 2026', note:'Price from a vendor listing; confirm at checkout.', link:'https://chargedcycleworks.com/products/ebmx-xlb-60-core-motor-kit' },
+    { id:'sr46', model:['Light Bee', 'Light Bee 2'], cat:'Power / Drivetrain', name:'EBMX XLB-60 RACE Motor Kit', brand:'EBMX', level:'advanced', desc:'Race version of the XLB-60. Real-world tests 32–34 kW on a 72V pack, 36–38 kW on an 81V pack. Harness and mount sold separately.', price:1249, badge:'', checked:'Dec 2026', link:'https://chargedcycleworks.com/products/ebmx-xlb-60-race-motor-for-e-ride-pro' },
+    { id:'sr47', model:'Light Bee', cat:'Power / Drivetrain', name:'VTB EVO Plus 72V 50Ah Battery', brand:'VTB', level:'advanced', desc:'72V 50Ah (3.6 kWh) battery for the Light Bee. Needs an aftermarket controller and a 72V charger. Regular price ~$2,749; $2,499 when I checked.', price:2499, badge:'hot', checked:'Dec 2026', note:'Sale price; regular is about $2,749.', link:'https://vtbbatteries.com' },
+    { id:'sr48', model:'Light Bee', cat:'Power / Drivetrain', name:'NAB 72V 42Ah Street Pack', brand:'NAB', level:'advanced', desc:'72V 42Ah battery pack from Charged Cycle Works. Needs aftermarket controller and charger.', price:2314, badge:'', checked:'Dec 2026', link:'https://chargedcycleworks.com/search?q=NAB+72v+42ah' },
+    { id:'sr49', model:'Light Bee', cat:'Power / Drivetrain', name:'NAB 72V 45Ah Quantum 70kW+ Pack', brand:'NAB', level:'advanced', desc:'Race-grade 72V 45Ah pack rated for 70 kW+ bursts. Controller and charger needed.', price:2899, badge:'', checked:'Dec 2026', link:'https://chargedcycleworks.com/search?q=NAB+72v+45ah+quantum' },
+    { id:'sr50', model:'Ultra Bee', cat:'Power / Drivetrain', name:'eWatt 80V 76Ah Battery Bundle', brand:'eWatt', level:'advanced', desc:'6,080 Wh, 48 kW peak / 24 kW continuous. Bundle includes lid and charger. Works with the OEM controller but an X-9000 is recommended.', price:3800, badge:'hot', checked:'Dec 2026', link:'https://chargedcycleworks.com/search?q=ewatt+ultra+bee' },
+    { id:'sr51', model:'Ultra Bee', cat:'Power / Drivetrain', name:'EBMX X9000 V3 Plug-N-Play Kit (Ultra Bee)', brand:'EBMX', level:'advanced', desc:'Controller with harness, mount, SW102T display, Bluetooth module and thumb throttle. Real power unlock for the Ultra Bee.', price:1346, badge:'top', checked:'Dec 2026', link:'https://gritshift.com/search?q=ebmx+ultra+bee+x9000' },
     // Light Bee
     { id:'sr1',  model:'Light Bee', cat:'Power / Drivetrain', name:'420 Chain Upgrade Kit', brand:'Generic', level:'beginner', desc:'Standard pitch chain upgrade for Light Bee. Stronger than stock, easy swap.', price:28, badge:'', link:'#' },
     { id:'sr2',  model:'Light Bee', cat:'Power / Drivetrain', name:'428 Chain Conversion Kit', brand:'Generic', level:'beginner', desc:'Step up to 428 pitch for more torque transfer. Popular first mod.', price:35, badge:'', link:'#' },
@@ -658,11 +693,11 @@ const PARTS = {
 
   // ─── TALARIA ──────────────────────────────────────────────────────────────
   talaria: [
-    { id:'tl30', model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'Torp TC1000 Controller (Talaria)', brand:'Torp', level:'advanced', desc:'Up to 50 kW max. About 18 kW on a 72V aftermarket battery, 20 kW on 80V with the stock motor. Will NOT talk to the stock SCUD battery. Sale price; regular ~$1,350.', price:1147, badge:'top', link:'https://chargedcycleworks.com/search?q=torp+tc1000+talaria' },
-    { id:'tl31', model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'Ventus V9600 Controller', brand:'Ventus', level:'advanced', desc:'44 kW peak. Listed as fitting Talaria Sting and X3.', price:825, badge:'', link:'https://chargedcycleworks.com/search?q=ventus+v9600' },
-    { id:'tl32', model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'eWatt 72V 42Ah Battery', brand:'eWatt', level:'advanced', desc:'3,024 Wh, 28 kW peak / 16 kW continuous. Fits under the OEM lid. Needs an aftermarket controller (X-9000 or Torp TC1000) and a 72V charger, which is not included.', price:2000, badge:'hot', link:'https://reach.dog/shop/charged-cycle-works/products/72v-42ah-battery-for-talaria-sting' },
-    { id:'tl33', model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'Sotion FW02 Motor Upgrade', brand:'Sotion', level:'advanced', desc:'24 kW peak / 12 kW rated motor for Sting MX3/MX4/R. Works with X-9000, Nucular P24F or Torp controllers. Sale price.', price:779, badge:'top', link:'https://tbelectricmoto.com/products/talaria-sting-sotion-fwo2-motor' },
-    { id:'tl34', model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'EBMX Power Upgrade Bundle (Controller + 72V Battery)', brand:'EBMX', level:'advanced', desc:'X9000 V2 controller with harness plus an EBMX 72V battery. Charger and battery lid/riser seat NOT included.', price:3394, badge:'', link:'https://reach.dog/shop/revrides/products/ebmx-controller-and-battery-for-talaria-sting-mx3-mx4' },
+    { id:'tl30', model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'Torp TC1000 Controller (Talaria)', brand:'Torp', level:'advanced', desc:'Up to 50 kW max. About 18 kW on a 72V aftermarket battery, 20 kW on 80V with the stock motor. Will NOT talk to the stock SCUD battery. Sale price; regular ~$1,350.', price:1147, badge:'top', checked:'Dec 2026', note:'Sale price; regular is about $1,350.', link:'https://chargedcycleworks.com/search?q=torp+tc1000+talaria' },
+    { id:'tl31', model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'Ventus V9600 Controller', brand:'Ventus', level:'advanced', desc:'44 kW peak. Listed as fitting Talaria Sting and X3.', price:825, badge:'', checked:'Dec 2026', link:'https://chargedcycleworks.com/search?q=ventus+v9600' },
+    { id:'tl32', model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'eWatt 72V 42Ah Battery', brand:'eWatt', level:'advanced', desc:'3,024 Wh, 28 kW peak / 16 kW continuous. Fits under the OEM lid. Needs an aftermarket controller (X-9000 or Torp TC1000) and a 72V charger, which is not included.', price:2000, badge:'hot', checked:'Dec 2026', note:'72V charger not included.', link:'https://reach.dog/shop/charged-cycle-works/products/72v-42ah-battery-for-talaria-sting' },
+    { id:'tl33', model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'Sotion FW02 Motor Upgrade', brand:'Sotion', level:'advanced', desc:'24 kW peak / 12 kW rated motor for Sting MX3/MX4/R. Works with X-9000, Nucular P24F or Torp controllers. Sale price.', price:779, badge:'top', checked:'Dec 2026', link:'https://tbelectricmoto.com/products/talaria-sting-sotion-fwo2-motor' },
+    { id:'tl34', model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'EBMX Power Upgrade Bundle (Controller + 72V Battery)', brand:'EBMX', level:'advanced', desc:'X9000 V2 controller with harness plus an EBMX 72V battery. Charger and battery lid/riser seat NOT included.', price:3394, badge:'', checked:'Dec 2026', note:'Charger and battery lid / riser seat not included.', link:'https://reach.dog/shop/revrides/products/ebmx-controller-and-battery-for-talaria-sting-mx3-mx4' },
     // MX3 / MX4
     { id:'tl1',  model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'Talaria Chain Upgrade Kit', brand:'RK Chains', level:'beginner', desc:'Quality chain upgrade for MX3/MX4. Better than OEM, easy install.', price:32, badge:'', link:'#' },
     { id:'tl2',  model:'MX3 / MX4 (Sting R)', cat:'Power / Drivetrain', name:'Rear Sprocket – 40T Aluminum', brand:'Talon', level:'beginner', desc:'Lightweight aluminum sprocket. Talaria-specific bolt pattern.', price:50, badge:'', link:'#' },
@@ -696,24 +731,24 @@ const PARTS = {
   // ─── E RIDE PRO ───────────────────────────────────────────────────────────
   // Fitment per retailer listings (RevRides, Charged Cycle Works). Always verify before buying.
   eridepro: [
-    { id:'ep20', model:'SS 3.0', cat:'Power / Drivetrain', name:'EBMX X9000 V3 Controller Kit (SS 3.0)', brand:'EBMX', level:'advanced', desc:'Controller and mount kit made for the SS 3.0 only. Big power unlock; pair with a 72V+ battery.', price:1235, badge:'top', link:'https://gritshift.com/search?q=ebmx+e+ride+pro+3.0' },
-    { id:'ep21', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'eWatt 81V 45Ah Battery Bundle', brand:'eWatt', level:'advanced', desc:'81.4V, 3,663 Wh. Includes taller lid. Requires an aftermarket controller.', price:2800, badge:'hot', link:'https://chargedcycleworks.com/search?q=ewatt+81v+45ah' },
-    { id:'ep22', model:['SS 2.0'], cat:'Power / Drivetrain', name:'EBMX XLB-60 CORE Motor Kit (E Ride Pro)', brand:'EBMX', level:'advanced', desc:'Listed to fit E Ride Pro S and SS 2.0. ~41 kW peak under load testing. Use with an X-9000 controller.', price:1000, badge:'', link:'https://chargedcycleworks.com/products/ebmx-xlb-60-core-motor-kit' },
+    { id:'ep20', model:'SS 3.0', cat:'Power / Drivetrain', name:'EBMX X9000 V3 Controller Kit (SS 3.0)', brand:'EBMX', level:'advanced', desc:'Controller and mount kit made for the SS 3.0 only. Big power unlock; pair with a 72V+ battery.', price:1235, badge:'top', checked:'Dec 2026', link:'https://gritshift.com/search?q=ebmx+e+ride+pro+3.0' },
+    { id:'ep21', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'eWatt 81V 45Ah Battery Bundle', brand:'eWatt', level:'advanced', desc:'81.4V, 3,663 Wh. Includes taller lid. Requires an aftermarket controller.', price:2800, badge:'hot', checked:'Dec 2026', link:'https://chargedcycleworks.com/search?q=ewatt+81v+45ah' },
+    { id:'ep22', model:['SS 2.0'], cat:'Power / Drivetrain', name:'EBMX XLB-60 CORE Motor Kit (E Ride Pro)', brand:'EBMX', level:'advanced', desc:'Listed to fit E Ride Pro S and SS 2.0. ~41 kW peak under load testing. Use with an X-9000 controller.', price:1000, badge:'', checked:'Dec 2026', note:'Price from a vendor listing; confirm at checkout.', link:'https://chargedcycleworks.com/products/ebmx-xlb-60-core-motor-kit' },
     { id:'ep1', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'420 Chain Drive Conversion Set', brand:'RK', level:'advanced', desc:'Swaps the stock belt primary for a 420 chain drive. RK 420 chain (42 links) with 12T front and 30T rear sprockets. Listed for SS 2.0, SS 3.0 and SR.', price:99, badge:'', link:'https://revrides.com/products/e-ride-pro-420-chain-drive-conversion-set-for-e-ride-pro-ss-2-0-ss-3-0-and-sr' },
     { id:'ep2', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'OEM Drive Belt', brand:'E Ride Pro', level:'advanced', desc:'Replacement primary drive belt. Listed as fitting all E Ride Pro models.', price:65, badge:'', link:'https://revrides.com/products/e-ride-pro-ss-drive-belt' },
     { id:'ep3', model:['SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'Heavy Hitter 428 Billet Super Sprocket', brand:'GritShift', level:'beginner', desc:'One-piece 7075 T6 billet aluminum rear sprocket in 48–60T. Lighter than OEM and lets you re-gear for torque or top speed.', price:55, badge:'hot', link:'https://revrides.com/products/heavy-hitter-428-lightweight-billet-aluminum-super-sprocket-for-e-ride-pro-sr-ss-3-0' },
-    { id:'ep4', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'EBMX X-9000 V3 Controller', brand:'EBMX', level:'advanced', desc:'Programmable aftermarket controller for E Ride Pro. Unlocks tuning for power, regen and throttle. Check connector fitment for your model first.', price:1164, badge:'', link:'https://revrides.com/products/ebmx-x-9000-v3-controller' },
-    { id:'ep5', model:'SS 3.0', cat:'Power / Drivetrain', name:'72V 50Ah OEM Replacement Battery (Type A)', brand:'E Ride Pro', level:'advanced', desc:'OEM-spec 72V 50Ah (3,600 Wh) swappable pack for the SS 3.0. Spare or replacement.', price:2099, badge:'', link:'https://revrides.com/products/e-ride-pro-ss-3-0-72v-50ah-battery' },
-    { id:'ep6', model:'SR', cat:'Power / Drivetrain', name:'72V 50Ah OEM Replacement Battery (Dual Connector)', brand:'E Ride Pro', level:'advanced', desc:'OEM 72V 50Ah pack with dual connector for the SR. Spare or replacement.', price:2499, badge:'', link:'https://revrides.com/products/e-ride-pro-sr-72v-50ah-battery' },
+    { id:'ep4', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Power / Drivetrain', name:'EBMX X-9000 V3 Controller', brand:'EBMX', level:'advanced', desc:'Programmable aftermarket controller for E Ride Pro. Unlocks tuning for power, regen and throttle. Check connector fitment for your model first. Regular price shown.', price:1164, badge:'', checked:'Dec 2026', note:'Price depends on harness option (about $1,048 to $1,210).', link:'https://revrides.com/products/ebmx-x-9000-v3-controller' },
+    { id:'ep5', model:'SS 3.0', cat:'Power / Drivetrain', name:'72V 50Ah OEM Replacement Battery (Type A)', brand:'E Ride Pro', level:'advanced', desc:'OEM-spec 72V 50Ah (3,600 Wh) swappable pack for the SS 3.0. Spare or replacement.', price:2099, badge:'', checked:'Dec 2026', note:'Sold out when checked.', link:'https://revrides.com/products/e-ride-pro-ss-3-0-72v-50ah-battery' },
+    { id:'ep6', model:'SR', cat:'Power / Drivetrain', name:'72V 50Ah OEM Replacement Battery (Dual Connector)', brand:'E Ride Pro', level:'advanced', desc:'OEM 72V 50Ah pack with dual connector for the SR. Spare or replacement.', price:2499, badge:'', checked:'Dec 2026', note:'Sold out when checked.', link:'https://revrides.com/products/e-ride-pro-sr-72v-50ah-battery' },
     { id:'ep7', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Wheels', name:'Shinko 244 Dual-Sport Tire', brand:'Shinko', level:'beginner', desc:'Popular 19" front tire option for E Ride Pro, Sur-Ron and Talaria. Price shown is the lowest size.', price:57, badge:'', link:'https://revrides.com/products/shinko-244-for-surron-e-ride-pro-talaria-and-more' },
     { id:'ep8', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Wheels', name:'Heavy Duty 2.75/3.00-19 Inner Tube', brand:'Rippin Moto', level:'beginner', desc:'Heavy-duty tube sized for the 19" front wheel. Cheap insurance against pinch flats.', price:15, badge:'', link:'https://revrides.com/products/rippin-moto-2-75-3-00-19-70-100-19-heavy-duty-motorcycle-e-moto-inner-tube-for-surron-talaria' },
     { id:'ep9', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Wheels', name:'Front Wheel Spacers (Set of 2)', brand:'Generic', level:'beginner', desc:'Front axle spacer set listed for E Ride Pro, Sur-Ron and Talaria.', price:17, badge:'', link:'https://revrides.com/products/front-wheel-spacers-for-surron-talaria-segway-e-ride-pro-set-of-2' },
-    { id:'ep10', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Brakes', name:'TRP DH-R EVO Brakes', brand:'TRP', level:'advanced', desc:'Four-piston brake upgrade listed for E Ride Pro, Sur-Ron and Talaria. Big step up in stopping power. Price is the lowest option.', price:270, badge:'top', link:'https://revrides.com/products/trp-dh-r-evo-surron-talaria-more' },
+    { id:'ep10', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Brakes', name:'TRP DH-R EVO Brake (front or rear)', brand:'TRP', level:'advanced', desc:'Four-piston brake upgrade for E Ride Pro, Sur-Ron and Talaria. Big step up in stopping power. Price is for ONE brake (black); gold is about $297.', price:275, badge:'top', checked:'Dec 2026', note:'Sold per brake: buy front and rear for a full set. Front uses a 2.3mm rotor (sold separately).', link:'https://chargedcycleworks.com/products/trp-dh-r-evo-brakes' },
     { id:'ep11', model:['SS 2.0', 'SS 3.0'], cat:'Brakes', name:'TRP Performance Resin Brake Pads', brand:'TRP', level:'beginner', desc:'Resin pad upgrade listed for E Ride Pro SS, with better bite and modulation than stock.', price:27, badge:'', link:'https://revrides.com/products/trp-brake-performance-resin-pads-e-ride-pro-ss-surron-lbx-talaria-vsett-apex' },
     { id:'ep12', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Suspension', name:'OEM-Style Rear Shock (FastAce)', brand:'FastAce', level:'beginner', desc:'Replacement or firmer-feel rear shock. SR unit uses the same 75 mm stroke mounting and also fits the SS 2.0 and SS 3.0.', price:199, badge:'', link:'https://revrides.com/products/e-ride-pro-ss-rear-shock' },
-    { id:'ep13', model:['SS 3.0', 'SR'], cat:'Suspension', name:'Sirris R38 Rear Shock', brand:'Sirris', level:'advanced', desc:'Race-level shock with two-stage compression and tool-free rebound. Requires a Prickly linkage (sold separately) and raises ride height 25 mm.', price:899, badge:'hot', link:'https://chargedcycleworks.com/products/sirris-r38-rear-shock-eride-pro-sr-ss-3' },
+    { id:'ep13', model:['SS 3.0', 'SR'], cat:'Suspension', name:'Sirris R38 Rear Shock', brand:'Sirris', level:'advanced', desc:'Race-level shock with two-stage compression and tool-free rebound. Requires a Prickly linkage (sold separately) and raises ride height 25 mm.', price:899, badge:'hot', checked:'Dec 2026', note:'Needs the Prickly linkage (sold separately).', link:'https://chargedcycleworks.com/products/sirris-r38-rear-shock-eride-pro-sr-ss-3' },
     { id:'ep14', model:['SS 3.0', 'SR'], cat:'Suspension', name:'OEM 3.0/SR Shock Linkage (Liftable)', brand:'E Ride Pro', level:'advanced', desc:'Replacement liftable shock linkage for the SS 3.0 and SR.', price:123, badge:'', link:'https://chargedcycleworks.com/products/3-0-sr-shock-linkageliftable' },
-    { id:'ep15', model:['SS 3.0', 'SR'], cat:'Suspension', name:'RFloXa Hawk35 Max Front Fork', brand:'RFloXa', level:'advanced', desc:'Inverted fork matched to SS 3.0 / SR geometry. 203 or 228 mm travel, fully adjustable, 37 mm tubes, 220 mm disc size.', price:999, badge:'top', link:'https://chargedcycleworks.com/products/rfloxa-hawk35-max' },
+    { id:'ep15', model:['SS 3.0', 'SR'], cat:'Suspension', name:'RFloXa Hawk35 Max Front Fork', brand:'RFloXa', level:'advanced', desc:'Inverted fork matched to SS 3.0 / SR geometry. 203 or 228 mm travel, fully adjustable, 37 mm tubes, 220 mm disc size.', price:999, badge:'top', checked:'Dec 2026', link:'https://chargedcycleworks.com/products/rfloxa-hawk35-max' },
     { id:'ep16', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Controls', name:'Warp 9 E-Moto Tapped Handlebar', brand:'Warp 9', level:'beginner', desc:'Tapped bar listed for E Ride Pro, Sur-Ron and Talaria. Price is the lowest option.', price:97, badge:'', link:'https://revrides.com/products/e-moto-handlebars-by-warp-9-surron-e-ride-pro-talaria-and-more' },
     { id:'ep17', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Controls', name:'Warp 9 Folding Brake Levers', brand:'Warp 9', level:'beginner', desc:'Folding levers that survive crashes and tip-overs. Listed for E Ride Pro, Talaria and Altis.', price:46, badge:'', link:'https://revrides.com/products/emoto-folding-brake-levers-by-warp-9-racing-for-talaria-altis-and-e-ride-pro' },
     { id:'ep18', model:['SS 2.0', 'SS 3.0', 'SR'], cat:'Controls', name:'Warp 9 Adjustable Footpeg Mount', brand:'Warp 9', level:'advanced', desc:'Adjustable footpeg mount for E Ride Pro and Sur-Ron. Dial in rider position.', price:155, badge:'', link:'https://revrides.com/products/adjustable-footpeg-mount-by-warp-9-for-surron-eride-pro' },
@@ -723,10 +758,10 @@ const PARTS = {
   // ─── SUPER 73 ─────────────────────────────────────────────────────────────
   super73: [
     // Batteries — prices from the makers' own sites (Dec 2026); "from" prices vary by configuration
-    { id:'s29', model:['R Series','S Series','Z Series'], cat:'Power / Drivetrain', name:'Chi Battery Systems — The Ranger Range Extender', brand:'Chi Battery Systems', level:'beginner', desc:'Plug-and-play second battery: 25Ah / 1170Wh (LG 21700 cells). Runs alongside your stock battery on the stock charger, no modifications. Fits S2, R, RX and ZX (Z Miami / Z Adventure) — not the Z1.', price:699, badge:'hot', link:'https://chibatterysystems.com/products/ranger' },
-    { id:'s30', model:['R Series','S Series','Z Series'], cat:'Power / Drivetrain', name:"'Atlas' 48V Range Extender Battery", brand:'Powerful Lithium', level:'beginner', desc:'Second battery that adds range to R, RX, S2 and ZX. Listed from $850 — final price depends on configuration.', price:850, badge:'', link:'https://powerfullithium.com/collections/super73' },
-    { id:'s31', model:'Z Series', cat:'Power / Drivetrain', name:"'Ares' 36V Range Extender Battery (Z1)", brand:'Powerful Lithium', level:'beginner', desc:'Range extender made for the Z1. Listed from $800 — final price depends on configuration.', price:800, badge:'', link:'https://powerfullithium.com/collections/super73' },
-    { id:'s32', model:['R Series','S Series'], cat:'Power / Drivetrain', name:"'Electra' 72V Frame Battery", brand:'Powerful Lithium', level:'advanced', desc:'Full 72V power upgrade for R, RX and S2. Needs an aftermarket controller and a frame bag to mount. Listed from $1,900.', price:1900, badge:'', link:'https://powerfullithium.com/collections/super73' },
+    { id:'s29', model:['R Series','S Series','Z Series'], cat:'Power / Drivetrain', name:'Chi Battery Systems — The Ranger Range Extender', brand:'Chi Battery Systems', level:'beginner', desc:'Plug-and-play second battery: 25Ah / 1170Wh (LG 21700 cells). Runs alongside your stock battery on the stock charger, no modifications. Fits S2, R, RX and ZX (Z Miami / Z Adventure) — not the Z1.', price:699, badge:'hot', checked:'Dec 2026', note:'Made to order, up to 60 days.', link:'https://chibatterysystems.com/products/ranger' },
+    { id:'s30', model:['R Series','S Series','Z Series'], cat:'Power / Drivetrain', name:"'Atlas' 48V Range Extender Battery", brand:'Powerful Lithium', level:'beginner', desc:'Second battery that adds range to R, RX, S2 and ZX. Listed from $850 — final price depends on configuration.', price:850, badge:'', checked:'Dec 2026', link:'https://powerfullithium.com/collections/super73' },
+    { id:'s31', model:'Z Series', cat:'Power / Drivetrain', name:"'Ares' 36V Range Extender Battery (Z1)", brand:'Powerful Lithium', level:'beginner', desc:'Range extender made for the Z1. Listed from $800 — final price depends on configuration.', price:800, badge:'', checked:'Dec 2026', link:'https://powerfullithium.com/collections/super73' },
+    { id:'s32', model:['R Series','S Series'], cat:'Power / Drivetrain', name:"'Electra' 72V Frame Battery", brand:'Powerful Lithium', level:'advanced', desc:'Full 72V power upgrade for R, RX and S2. Needs an aftermarket controller and a frame bag to mount. Listed from $1,900.', price:1900, badge:'', checked:'Dec 2026', link:'https://powerfullithium.com/collections/super73' },
 
     // R Series
     { id:'s1',  model:'R Series', cat:'Power / Drivetrain', name:'R Series Battery Upgrade', brand:'3rd Party', level:'advanced', desc:'Higher capacity battery for R, RX, and Adventure models. More range, more power.', price:780, badge:'hot', link:'#' },
@@ -765,8 +800,8 @@ const PARTS = {
 
   // ─── 79 MOTO ──────────────────────────────────────────────────────────────
   '79moto': [
-    { id:'79_16', model:'Falcon Pro', cat:'Power / Drivetrain', name:'Falcon Pro 72V 35Ah Battery', brand:'AmpedBikes', level:'advanced', desc:'72V 35Ah upgrade pack for the Falcon Pro. Check controller and charger compatibility before ordering.', price:1750, badge:'', link:'https://www.google.com/search?q=AmpedBikes+Falcon+Pro+72V+35Ah+battery' },
-    { id:'79_17', model:['Falcon','Falcon Pro'], cat:'Power / Drivetrain', name:'Ventus V9600 Controller', brand:'Ventus', level:'advanced', desc:'44 kW peak. Listed as fitting the 79Bike Falcon (factory).', price:825, badge:'', link:'https://chargedcycleworks.com/search?q=ventus+v9600' },
+    { id:'79_16', model:'Falcon Pro', cat:'Power / Drivetrain', name:'Falcon Pro 72V 35Ah Battery', brand:'AmpedBikes', level:'advanced', desc:'72V 35Ah upgrade pack for the Falcon Pro. Check controller and charger compatibility before ordering.', price:1750, badge:'', checked:'Dec 2026', note:'Price from AmpedBikes; the link is a search.', link:'https://www.google.com/search?q=AmpedBikes+Falcon+Pro+72V+35Ah+battery' },
+    { id:'79_17', model:['Falcon','Falcon Pro'], cat:'Power / Drivetrain', name:'Ventus V9600 Controller', brand:'Ventus', level:'advanced', desc:'44 kW peak. Listed as fitting the 79Bike Falcon (factory).', price:825, badge:'', checked:'Dec 2026', link:'https://chargedcycleworks.com/search?q=ventus+v9600' },
     { id:'79_1',  model:'Falcon', cat:'Power / Drivetrain', name:'Falcon Battery Upgrade', brand:'3rd Party', level:'advanced', desc:'Higher capacity battery pack for the Falcon. Extend range and power.', price:580, badge:'', link:'#' },
     { id:'79_2',  model:'Falcon', cat:'Power / Drivetrain', name:'Falcon Controller Tune', brand:'79 Moto', level:'advanced', desc:'Factory-approved power tune for the Falcon. Unlocks full output.', price:140, badge:'', link:'#' },
     { id:'79_3',  model:'Falcon', cat:'Wheels', name:'Falcon MX Wheel Set', brand:'Excel', level:'advanced', desc:'MX-spec wheel set for Falcon. 21" front / 18" rear.', price:360, badge:'', link:'#' },
@@ -904,8 +939,17 @@ function setCat(cat) {
 function filteredByModelAndBudget() {
   let parts = PARTS[activeBike] || [];
   parts = parts.filter(p => fitsModel(p, activeModel));
-  return parts.filter(p => p.price <= budgetMax);
+  parts = parts.filter(p => p.price <= budgetMax);
+  return verifiedOnly ? parts.filter(p => p.checked) : parts;
 }
+
+function isSafety(p) {
+  const c = typeof compOf === 'function' ? compOf(p) : null;
+  return p.cat === 'Brakes' || p.cat === 'Suspension' || c === 'battery' || c === 'controller';
+}
+
+let verifiedOnly = false;
+function toggleVerified(on) { verifiedOnly = !!on; renderSidebar(); renderParts(); }
 
 function renderParts() {
   const base = filteredByModelAndBudget();
@@ -931,10 +975,12 @@ function renderParts() {
         <span class="part-level ${p.level}">${p.level}</span>
       </div>
       <div class="part-desc">${p.desc}</div>
+      ${p.note ? `<div class="part-note">${p.note}</div>` : ''}
+      ${isSafety(p) ? '<div class="part-safety">⚠ Safety part: confirm it fits your exact bike before you buy.</div>' : ''}
       <div class="part-bottom">
         <div>
           <div class="part-price">$${p.price}</div>
-          <div class="part-price-sub">est. retail</div>
+          <div class="part-price-sub ${p.checked ? 'ok' : ''}">${p.checked ? '✓ Price checked ' + p.checked : 'Estimate: confirm with seller'}</div>
         </div>
         <div class="part-actions">
           <a class="shop-link" href="${shopLink(p, activeBike).url}" target="_blank" rel="noopener sponsored">${shopLink(p, activeBike).label}</a>
@@ -1125,7 +1171,14 @@ window.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.js-part-count').forEach(el => el.textContent = (Math.floor(total.length / 10) * 10) + '+');
   document.querySelectorAll('.js-bike-count').forEach(el => el.textContent = Object.keys(BIKES).length);
   document.querySelectorAll('.js-cat-count').forEach(el => el.textContent = cats.size);
-  if (AFFILIATE.amazonTag) document.getElementById('affDisclosure').style.display = 'block';
+  if (AFFILIATE.amazonTag) document.getElementById('affDisclosure').textContent = 'As an Amazon Associate, RipKit earns from qualifying purchases. Some links are affiliate links and cost you nothing extra. Prices are estimates unless marked checked. Confirm fitment with the seller.';
+  // Contact / Submit-a-Part links only show once an email is set in CONTACT_EMAIL
+  if (CONTACT_EMAIL) {
+    const els = document.querySelectorAll('.js-contact');
+    els[0].href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('RipKit: part suggestion') + '&body=' + encodeURIComponent('Bike and variant:\nPart name and brand:\nLink to the part:\nPrice:\nWhy it is good:\n');
+    els[1].href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('RipKit');
+    els.forEach(e => e.style.display = '');
+  }
 
   // A shared link wins over whatever was saved on this device
   let loaded = false;
@@ -1142,7 +1195,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 // ─── TABS: HOME / PARTS / MY BUILD ────────────────────────────────────────────
-const VIEWS = ['home', 'parts', 'build'];
+const VIEWS = ['home', 'parts', 'build', 'about'];
 let currentView = 'home';
 const hashView = () => { const h = location.hash.replace('#', ''); return VIEWS.includes(h) ? h : 'home'; };
 
