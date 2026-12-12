@@ -1,10 +1,11 @@
 // RipKit 3D bike viewer. Source file: run `npm run build:3d` (see README) to make ../bike3d.js.
 // It is an illustrative, simplified model — proportions are approximate, not CAD-accurate.
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 // Per-bike proportions (meters-ish). rF/rR = wheel radius, tF/tR = tire thickness.
 const SPECS = {
-  surron:   { wb:1.12, rF:0.285, rR:0.285, tF:0.045, tR:0.055, frame:0xc9ced4, plastic:0x1a1a1a, accent:0xff4d00, fork:0.62, rake:26, seat:'mx',   bat:[0.34,0.22,0.17], motor:0.095, bars:0.78 },
+  surron:   { wb:1.12, rF:0.285, rR:0.285, tF:0.045, tR:0.055, frame:0xa9c25c, plastic:0x1a1a1a, accent:0xff4d00, fork:0.62, rake:26, seat:'mx',   bat:[0.34,0.22,0.17], motor:0.095, bars:0.78 },
   talaria:  { wb:1.18, rF:0.30,  rR:0.285, tF:0.05,  tR:0.06,  frame:0x2a2d33, plastic:0x2979ff, accent:0x2979ff, fork:0.66, rake:26, seat:'mx',   bat:[0.36,0.23,0.17], motor:0.10,  bars:0.80, gearbox:true },
   eridepro: { wb:1.22, rF:0.30,  rR:0.30,  tF:0.05,  tR:0.06,  frame:0x1d1f22, plastic:0x00c853, accent:0x00c853, fork:0.68, rake:27, seat:'mx',   bat:[0.40,0.24,0.18], motor:0.11,  bars:0.82 },
   super73:  { wb:1.25, rF:0.255, rR:0.255, tF:0.085, tR:0.095, frame:0x1c1c1c, plastic:0x1c1c1c, accent:0xff9100, fork:0.56, rake:30, seat:'banana', bat:[0.50,0.17,0.12], motor:0.10,  bars:0.80, fat:true },
@@ -35,33 +36,68 @@ function box(w, h, d, m, pos, comp) {
   return mesh;
 }
 
-// Wheel with tire, rim, spokes, hub, brake rotor. Axis along z.
+// Wheel: knobby tire, rim, crossed spokes, hub, brake rotor. Axis along z.
 function wheel(r, tire, up, fat, rotorUp) {
   const g = new THREE.Group();
+  const tubeR = tire * 0.55;
   const tireW = fat ? tire * 1.05 : tire * 0.9;
-  const tireMesh = new THREE.Mesh(new THREE.TorusGeometry(r - tire * 0.55, tire * 0.55, 14, 40), mat(0x101010, { roughness: 0.9, metalness: 0 }));
-  tireMesh.scale.z = tireW / (tire * 0.55);
+  const tireMesh = new THREE.Mesh(new THREE.TorusGeometry(r - tubeR, tubeR, 14, 48), mat(0x101010, { roughness: 0.95, metalness: 0 }));
+  tireMesh.scale.z = tireW / tubeR;
   tireMesh.userData.comp = 'wheels';
   g.add(tireMesh);
+  // tread knobs, zig-zag rows
+  const N = 44;
+  const knobGeo = new THREE.BoxGeometry(0.012, tubeR * 0.7, tireW * 0.55);
+  const knobs = new THREE.InstancedMesh(knobGeo, mat(0x0a0a0a, { roughness: 1, metalness: 0 }), N * 2);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+  let k = 0;
+  for (let row = 0; row < 2; row++) {
+    for (let i = 0; i < N; i++) {
+      const ang = ((i + row * 0.5) / N) * Math.PI * 2;
+      const rr = r - tubeR + tubeR * 0.95 + 0.002;
+      v.set(Math.cos(ang) * rr, Math.sin(ang) * rr, (row ? 1 : -1) * tireW * 0.28);
+      e.set(0, 0, ang + Math.PI / 2 + (row ? 0.22 : -0.22));
+      q.setFromEuler(e);
+      m4.compose(v, q, one);
+      knobs.setMatrixAt(k++, m4);
+    }
+  }
+  knobs.userData.comp = 'wheels';
+  g.add(knobs);
   const rimR = r - tire * 1.05;
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(rimR, 0.012, 8, 40), mat(up ? GOLD : STEEL, { metalness: 0.8, roughness: 0.3 }));
+  const rimM = mat(up ? GOLD : STEEL, { metalness: 0.85, roughness: 0.28, ...(up ? { emissive: GOLD, emissiveIntensity: 0.15 } : {}) });
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(rimR, 0.012, 8, 48), rimM);
   rim.userData.comp = 'wheels';
   g.add(rim);
-  for (let i = 0; i < 12; i++) {
-    const ang = (i / 12) * Math.PI * 2;
-    const s = beam([0, 0, 0], [Math.cos(ang) * rimR, Math.sin(ang) * rimR, 0], 0.003, mat(up ? GOLD : STEEL, { metalness: 0.8 }), 'wheels');
-    g.add(s);
+  // crossed spokes (hub flange -> rim, alternating side and lean)
+  const spokeM = mat(0xdadde2, { metalness: 0.9, roughness: 0.3 });
+  const hubR = 0.045, SP = 20;
+  for (let i = 0; i < SP; i++) {
+    for (const side of [-1, 1]) {
+      const a0 = (i / SP) * Math.PI * 2 + (side > 0 ? 0 : Math.PI / SP);
+      const a1 = a0 + side * 0.32;
+      g.add(beam([Math.cos(a0) * hubR, Math.sin(a0) * hubR, side * 0.035], [Math.cos(a1) * rimR, Math.sin(a1) * rimR, 0], 0.0022, spokeM, 'wheels'));
+    }
   }
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.12, 16), mat(STEEL, { metalness: 0.8 }));
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.1, 16), mat(STEEL, { metalness: 0.8 }));
   hub.rotation.x = Math.PI / 2;
   g.add(hub);
-  // brake rotor on the +z side
-  const rotor = new THREE.Mesh(new THREE.CylinderGeometry(rotorUp ? 0.11 : 0.085, rotorUp ? 0.11 : 0.085, 0.006, 24), mat(0xb0b6bd, { metalness: 0.9, roughness: 0.3 }));
+  const rotor = new THREE.Mesh(new THREE.CylinderGeometry(rotorUp ? 0.115 : 0.09, rotorUp ? 0.115 : 0.09, 0.005, 32), mat(0xc4c9cf, { metalness: 0.95, roughness: 0.25, ...(rotorUp ? { emissive: 0xffffff, emissiveIntensity: 0.1 } : {}) }));
   rotor.rotation.x = Math.PI / 2;
-  rotor.position.z = 0.05;
+  rotor.position.z = 0.055;
   rotor.userData.comp = 'brakes';
   g.add(rotor);
   return g;
+}
+
+// A fender: an open arc of cylinder around a wheel. Angles in degrees: 0 = straight up, positive = forward.
+function fender(r, width, fromDeg, toDeg, m, comp) {
+  const start = Math.PI - (toDeg * Math.PI) / 180;
+  const len = ((toDeg - fromDeg) * Math.PI) / 180;
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, width, 24, 1, true, start, len), new THREE.MeshStandardMaterial({ color: m.color, roughness: 0.55, metalness: 0.1, side: THREE.DoubleSide }));
+  mesh.rotation.x = Math.PI / 2;
+  mesh.userData.comp = comp;
+  return mesh;
 }
 
 export function buildBike(bikeKey, flags = {}) {
@@ -87,8 +123,8 @@ export function buildBike(bikeKey, flags = {}) {
   const rake = (S.rake * Math.PI) / 180;
   const forkLen = S.fork;
   const head = [frontX - Math.sin(rake) * forkLen, frontY + Math.cos(rake) * forkLen, 0];
-  const forkM = mat(f('suspension') ? GOLD : 0x2a2a2a, { metalness: 0.85, roughness: 0.25 });
-  const forkLower = mat(f('suspension') ? 0x3a3a3a : 0x9aa0a8, { metalness: 0.8, roughness: 0.3 });
+  const forkM = mat(f('suspension') ? 0xffc400 : 0xa8801f, { metalness: 0.9, roughness: 0.25, ...(f('suspension') ? { emissive: 0xffa800, emissiveIntensity: 0.25 } : {}) });
+  const forkLower = mat(f('suspension') ? 0x2a2a2a : 0xaeb4bb, { metalness: 0.85, roughness: 0.3 });
   for (const z of [-0.07, 0.07]) {
     const upper = [frontX - Math.sin(rake) * forkLen * 0.55, frontY + Math.cos(rake) * forkLen * 0.55, z];
     root.add(beam([frontX, frontY, z], upper, 0.016, forkLower, 'suspension'));
@@ -97,10 +133,14 @@ export function buildBike(bikeKey, flags = {}) {
   root.add(box(0.05, 0.03, 0.18, frameM, [head[0] + 0.01, head[1] - 0.03, 0], 'frame'));
   // front brake caliper
   root.add(box(0.045, 0.07, 0.03, mat(f('brakes') ? RED : 0x555a60), [frontX - 0.045, frontY + 0.06, 0.075], 'brakes'));
-  // front fender
-  const ff = box(0.3, 0.012, 0.1, plasticM, [frontX - 0.08, frontY + S.rF * 0.95, 0], 'body');
-  ff.rotation.z = 0.3;
-  root.add(ff);
+  // front fender: long arc over the front wheel
+  const ffen = fender(S.rF + 0.035, 0.1, -30, 75, plasticM, 'body');
+  ffen.position.set(frontX, frontY, 0);
+  root.add(ffen);
+  // number plate
+  const plate = box(0.025, 0.2, 0.17, plasticM, [head[0] + 0.075, head[1] - 0.03, 0], 'body');
+  plate.rotation.z = rake;
+  root.add(plate);
 
   // Handlebar
   const barM = mat(f('controls') ? accent : 0x2c2c2c, { metalness: 0.7 });
@@ -111,11 +151,11 @@ export function buildBike(bikeKey, flags = {}) {
   for (const z of [-barW / 2, barW / 2]) root.add(beam([barTop[0], barTop[1], z * 0.93], [barTop[0], barTop[1], z * 1.06], 0.017, darkM, 'controls'));
   if (f('controller')) root.add(box(0.07, 0.05, 0.06, mat(accent, { emissive: accent, emissiveIntensity: 0.4 }), [barTop[0] + 0.02, barTop[1] + 0.03, 0.0], 'controller'));
 
-  // Headlight
+  // Headlight (on the number plate)
   const lightOn = f('lights');
-  const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 20), mat(lightOn ? 0xfff2b0 : 0x333333, { emissive: lightOn ? 0xffe27a : 0x000000, emissiveIntensity: lightOn ? 0.9 : 0 }));
+  const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.04, 20), mat(lightOn ? 0xfff2b0 : 0x333333, { emissive: lightOn ? 0xffe27a : 0x000000, emissiveIntensity: lightOn ? 0.9 : 0 }));
   lamp.rotation.z = Math.PI / 2;
-  lamp.position.set(head[0] + 0.07, head[1] - 0.02, 0);
+  lamp.position.set(head[0] + 0.09, head[1] + 0.04, 0);
   lamp.userData.comp = 'lights';
   root.add(lamp);
 
@@ -126,6 +166,30 @@ export function buildBike(bikeKey, flags = {}) {
   root.add(bat);
   // battery side plates / cell look
   for (const z of [-1, 1]) root.add(box(bs[0] * 0.96, bs[1] * 0.9, 0.01, mat(0x0c0c0c), [batC[0], batC[1], z * (bs[2] / 2 + 0.003)], 'battery'));
+
+  // Cast cradle plates either side of the battery (with a window), plus a pivot wing
+  {
+    const bx0 = batC[0] - bs[0] / 2, bx1 = batC[0] + bs[0] / 2, by0 = batC[1] - bs[1] / 2, by1 = batC[1] + bs[1] / 2;
+    const pvx = rearX + 0.36, pvy = rearY + 0.08;
+    const outer = new THREE.Shape();
+    outer.moveTo(bx1 + 0.05, by0 - 0.05);
+    outer.lineTo(bx0 - 0.02, by0 - 0.05);
+    outer.lineTo(pvx + 0.04, pvy - 0.04);
+    outer.lineTo(pvx - 0.05, pvy + 0.045);
+    outer.lineTo(bx0 - 0.05, by1 + 0.05);
+    outer.lineTo(bx1 + 0.05, by1 + 0.05);
+    outer.closePath();
+    const hole = new THREE.Path();
+    hole.moveTo(bx0 + 0.012, by0 + 0.012); hole.lineTo(bx1 - 0.012, by0 + 0.012); hole.lineTo(bx1 - 0.012, by1 - 0.012); hole.lineTo(bx0 + 0.012, by1 - 0.012); hole.closePath();
+    outer.holes.push(hole);
+    const geo = new THREE.ExtrudeGeometry(outer, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2 });
+    for (const z of [-1, 1]) {
+      const plateMesh = new THREE.Mesh(geo, frameM);
+      plateMesh.position.z = z > 0 ? bs[2] / 2 + 0.004 : -bs[2] / 2 - 0.034;
+      plateMesh.userData.comp = 'frame';
+      root.add(plateMesh);
+    }
+  }
 
   // Main frame beams from head down to battery front, and battery rear to pivot
   const pivot = [rearX + 0.36, rearY + 0.08, 0];
@@ -186,7 +250,16 @@ export function buildBike(bikeKey, flags = {}) {
   const seatY = batC[1] + bs[1] / 2 + 0.1 + (f('seat') ? 0.03 : 0);
   const seatX = batC[0] - 0.13;
   const seatLen = S.seat === 'banana' ? 0.7 : 0.66;
-  const seat = box(seatLen, 0.07, S.seat === 'banana' ? 0.18 : 0.15, seatM, [seatX, seatY, 0], 'seat');
+  const sw = S.seat === 'banana' ? 0.18 : 0.15;
+  const prof = new THREE.Shape();
+  prof.moveTo(-seatLen / 2, 0); prof.lineTo(seatLen / 2, 0); prof.lineTo(seatLen / 2 + 0.02, 0.045);
+  prof.quadraticCurveTo(seatLen / 2 - 0.06, 0.085, seatLen / 2 - 0.2, 0.075);
+  prof.lineTo(-seatLen / 2 + 0.12, 0.08); prof.quadraticCurveTo(-seatLen / 2 - 0.02, 0.085, -seatLen / 2, 0.04); prof.closePath();
+  const seatGeo = new THREE.ExtrudeGeometry(prof, { depth: sw, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 3 });
+  seatGeo.translate(0, 0, -sw / 2);
+  const seat = new THREE.Mesh(seatGeo, seatM);
+  seat.position.set(seatX, seatY - 0.03, 0);
+  seat.userData.comp = 'seat';
   seat.rotation.z = 0.03;
   root.add(seat);
   if (S.seat === 'banana') root.add(box(0.1, 0.12, 0.17, seatM, [seatX - seatLen / 2 - 0.02, seatY + 0.05, 0], 'seat'));
@@ -197,9 +270,10 @@ export function buildBike(bikeKey, flags = {}) {
   }
   // Side number plate / body panel
   if (S.seat !== 'banana') for (const z of [-1, 1]) root.add(box(0.28, 0.2, 0.012, plasticM, [batC[0] + 0.0, batC[1] + 0.0, z * (bs[2] / 2 + 0.03)], 'body'));
-  // Rear fender
-  const rf = box(0.34, 0.012, 0.11, plasticM, [rearX + 0.02, rearY + S.rR * 0.95, 0], 'body');
-  rf.rotation.z = -0.25; root.add(rf);
+  // Rear fender: short arc above the rear wheel
+  const rfen = fender(S.rR + 0.03, 0.1, -75, -10, plasticM, 'body');
+  rfen.position.set(rearX, rearY, 0);
+  root.add(rfen);
 
   // Footpegs
   for (const z of [-1, 1]) root.add(beam([pivot[0] + 0.15, pivot[1] - 0.05, z * 0.1], [pivot[0] + 0.15, pivot[1] - 0.05, z * 0.19], 0.012, mat(STEEL), 'frame'));
@@ -221,15 +295,28 @@ export function createViewer(canvas) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x222233, 1.1));
+  try {
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  } catch (e) { /* lighting below still works */ }
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x222233, 0.5));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2, 3, 2.5); scene.add(key);
   const rim = new THREE.DirectionalLight(0xff7a3a, 1.2); rim.position.set(-3, 1.5, -2); scene.add(rim);
   // ground
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(1.35, 64), new THREE.MeshStandardMaterial({ color: 0x15151a, roughness: 1, metalness: 0 }));
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(1.35, 64), new THREE.MeshBasicMaterial({ color: 0x17171b }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.002; scene.add(ground);
   const ring = new THREE.Mesh(new THREE.RingGeometry(1.31, 1.35, 64), new THREE.MeshBasicMaterial({ color: 0xff4d00, side: THREE.DoubleSide }));
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.001; scene.add(ring);
 
+  // soft contact shadow under the bike
+  {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const x = c.getContext('2d'); const gr = x.createRadialGradient(64, 64, 4, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(0,0,0,0.75)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.55), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+    sh.rotation.x = -Math.PI / 2; sh.position.y = 0.003; scene.add(sh);
+  }
   let bike = null, yaw = -0.6, pitch = 0.18, dist = 2.7, auto = true, hl = null, hlT = 0;
   const target = new THREE.Vector3(0, 0.38, 0);
 
